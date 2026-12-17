@@ -1,9 +1,12 @@
 import { MoreMenu } from '../../../components/Portal';
+import { useAdminCounts } from '../../../components/admin/AdminChrome';
+import { PUBLIC_SITE } from '../../../config';
 import { tl } from '../../../i18n';
 
 export default function AdminMore() {
+  const counts = useAdminCounts();
   return (
-    <MoreMenu portalName={tl('Admin Console')} groups={[
+    <MoreMenu portalName={tl('Admin Console')} badges={counts} groups={[
       { label: tl('Overview'), items: [
         { label: tl('Notifications'), icon: 'notifications', path: '/admin/notifications' },
         { label: tl('Reviews'), icon: 'reviews', path: '/admin/reviews' },
@@ -42,6 +45,8 @@ export default function AdminMore() {
       { label: tl('System'), items: [
         { label: tl('Settings'), icon: 'settings', path: '/admin/settings' },
         { label: tl('Security'), icon: 'security', path: '/admin/security' },
+        { label: tl('Change password'), icon: 'lock_reset', path: '/admin/change-password' },
+        { label: tl('Open public website'), icon: 'public', path: '/admin/website', url: PUBLIC_SITE },
       ] },
     ]} />
   );

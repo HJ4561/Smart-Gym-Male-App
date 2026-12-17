@@ -1,7 +1,7 @@
 // src/components/Portal.js — the frame every portal shares: bottom tabs, a header with the
 // notification bell, and the "More" menu (every page of the portal, the account, language, sign out).
-import { useCallback, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import { Linking, Pressable, Text, View } from 'react-native';
 import { Stack, Tabs, useFocusEffect, useRouter } from 'expo-router';
 import { notificationsService, NOTIFICATIONS_CHANGED } from '../services/notificationsService';
 import { on } from '../lib/events';
@@ -10,7 +10,6 @@ import { Avatar, Icon, IconBtn, Screen, Txt, Card, Row, C, F, S, T } from '../ui
 import { confirm } from '../ui/feedback';
 import LangToggle from './LangToggle';
 import { tl, isAr } from '../i18n';
-import { useEffect } from 'react';
 
 export const headerOptions = {
   headerStyle: { backgroundColor: C.surfaceLowest },
@@ -43,9 +42,9 @@ export function Bell({ base }) {
 }
 
 /** The portal's stack (tabs + every page pushed over them). */
-export function PortalStack({ base, titles = {} }) {
+export function PortalStack({ base, titles = {}, headerRight }) {
   return (
-    <Stack screenOptions={{ ...headerOptions, headerRight: () => <Bell base={base} /> }}>
+    <Stack screenOptions={{ ...headerOptions, headerRight: headerRight || (() => <Bell base={base} />) }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       {Object.entries(titles).map(([name, title]) => <Stack.Screen key={name} name={name} options={{ title }} />)}
     </Stack>
@@ -53,13 +52,13 @@ export function PortalStack({ base, titles = {} }) {
 }
 
 /** Bottom tabs. tabs: [{ name, title, icon, hidden? }] */
-export function PortalTabs({ base, tabs, title }) {
+export function PortalTabs({ base, tabs, title, headerRight }) {
   return (
     <Tabs
       screenOptions={{
         ...headerOptions,
         headerTitleAlign: 'left',
-        headerRight: () => <Bell base={base} />,
+        headerRight: headerRight || (() => <Bell base={base} />),
         tabBarStyle: { backgroundColor: C.surfaceLowest, borderTopColor: C.surfaceHigh, height: 64, paddingTop: 6, paddingBottom: 8 },
         tabBarActiveTintColor: C.primary,
         tabBarInactiveTintColor: C.onSurfaceVariant,
@@ -73,6 +72,8 @@ export function PortalTabs({ base, tabs, title }) {
             title: t.title,
             headerTitle: t.headerTitle || (t.name === 'index' ? title : t.title),
             href: t.hidden ? null : undefined,
+            tabBarBadge: t.badge ? (t.badge > 99 ? '99+' : t.badge) : undefined,
+            tabBarBadgeStyle: { backgroundColor: C.primaryContainer, color: '#fff', fontSize: 10 },
             tabBarIcon: ({ color }) => <Icon name={t.icon} color={color} size={23} />,
           }} />
       ))}
@@ -80,20 +81,21 @@ export function PortalTabs({ base, tabs, title }) {
   );
 }
 
-function MenuItem({ item, onPress }) {
+function MenuItem({ item, onPress, badge }) {
   return (
     <Pressable onPress={onPress} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 13, paddingHorizontal: 4, opacity: pressed ? 0.6 : 1 })}>
       <View style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: 'rgba(229,25,55,0.12)', alignItems: 'center', justifyContent: 'center' }}>
         <Icon name={item.icon} size={20} color={C.primary} />
       </View>
       <Text style={[T.titleMd, { color: C.onSurface, flex: 1, textAlign: isAr ? 'right' : 'left' }]}>{item.label}</Text>
+      {badge ? <View style={{ minWidth: 22, paddingHorizontal: 6, height: 20, borderRadius: 10, backgroundColor: C.primaryContainer, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: '#fff', fontFamily: F.bold, fontSize: 11 }}>{badge > 99 ? '99+' : badge}</Text></View> : null}
       <Icon name={isAr ? 'chevron-left' : 'chevron-right'} size={22} color={C.outline} />
     </Pressable>
   );
 }
 
 /** groups: [{ label, items: [{ label, icon, path }] }] */
-export function MoreMenu({ groups, portalName }) {
+export function MoreMenu({ groups, portalName, badges = {} }) {
   const router = useRouter();
   const { user, logout } = useAuth();
   const signOut = async () => {
@@ -115,7 +117,7 @@ export function MoreMenu({ groups, portalName }) {
         <View key={g.label || 'main'} style={{ marginBottom: S.md }}>
           {g.label ? <Txt v="labelMd" color={C.onSurfaceVariant} upper style={{ marginBottom: 4 }}>{g.label}</Txt> : null}
           <Card style={{ paddingVertical: 2 }}>
-            {g.items.map((it) => <MenuItem key={it.path} item={it} onPress={() => router.push(it.path)} />)}
+            {g.items.map((it) => <MenuItem key={it.path} item={it} badge={badges[String(it.path).split('/')[2]]} onPress={() => (it.url ? Linking.openURL(it.url) : router.push(it.path))} />)}
           </Card>
         </View>
       ))}

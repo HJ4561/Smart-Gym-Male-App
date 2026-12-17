@@ -2,7 +2,8 @@
 // its own portal (member, admin, coach, desk, shop, nutrition).
 import '../lib/storage';
 import { useEffect } from 'react';
-import { View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+import { tl } from '../i18n';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
@@ -17,6 +18,20 @@ import { C } from '../ui/theme';
 import { homeFor, isStaff, isCoach, isDesk, isShop, isNutritionist } from '../utils/roleHome';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+
+/** Shown instead of a blank screen if a page crashes. */
+export function ErrorBoundary({ error, retry }) {
+  return (
+    <View style={{ flex: 1, backgroundColor: C.surface, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 }}>
+      <Text style={{ color: C.onSurface, fontSize: 20, fontWeight: '700', textAlign: 'center' }}>{tl('Something went wrong. Please try again.')}</Text>
+      <Text style={{ color: C.onSurfaceVariant, textAlign: 'center' }}>{tl('An unexpected error occurred.')}</Text>
+      {__DEV__ ? <Text style={{ color: C.error, fontSize: 12 }}>{String(error?.message || error)}</Text> : null}
+      <Pressable onPress={retry} style={{ backgroundColor: C.primaryContainer, paddingHorizontal: 22, paddingVertical: 12, borderRadius: 8 }}>
+        <Text style={{ color: '#fff', fontWeight: '700' }}>{tl('Try again')}</Text>
+      </Pressable>
+    </View>
+  );
+}
 
 const PORTAL_OK = {
   member: (u) => u?.role === 'member',

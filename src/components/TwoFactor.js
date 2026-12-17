@@ -1,7 +1,7 @@
 // src/components/TwoFactor.js — 2-step verification: the code step at sign-in, first-time setup
 // (authenticator app QR or email code), and the one-time backup codes.
 import { useEffect, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { Pressable, Share, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import QRCode from 'react-native-qrcode-svg';
 import { authService } from '../services/authService';
@@ -29,7 +29,10 @@ export function BackupCodes({ codes, onContinue, continueLabel = tl('Continue') 
       <Card style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
         {codes.map((c) => <Txt key={c} v="titleMd" selectable style={{ width: '50%', textAlign: 'center', paddingVertical: 4, fontFamily: 'monospace' }}>{c}</Txt>)}
       </Card>
-      <Button title={tl('Copy')} icon="content-copy" variant="secondary" small onPress={async () => { await Clipboard.setStringAsync(codes.join('\n')); toast.success(tl('Copied')); }} />
+      <Row>
+        <Button title={tl('Copy')} icon="content-copy" variant="secondary" small onPress={async () => { await Clipboard.setStringAsync(codes.join('\n')); toast.success(tl('Copied')); }} />
+        <Button title={tl('Share')} icon="share" variant="secondary" small onPress={() => Share.share({ title: 'Smart Gym backup codes', message: `Smart Gym backup codes\n\n${codes.join('\n')}` })} />
+      </Row>
       <Check label={tl('I saved these codes somewhere safe')} value={saved} onChange={setSaved} />
       <Button title={continueLabel} disabled={!saved} onPress={onContinue} full />
     </View>

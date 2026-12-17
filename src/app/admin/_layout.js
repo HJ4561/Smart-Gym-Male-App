@@ -1,4 +1,5 @@
 import { PortalStack } from '../../components/Portal';
+import { AdminHeaderRight, SeenTracker } from '../../components/admin/AdminChrome';
 import { tl } from '../../i18n';
 
 export const ADMIN_TITLES = {
@@ -12,5 +13,10 @@ export const ADMIN_TITLES = {
 };
 
 export default function AdminLayout() {
-  return <PortalStack base="/admin" titles={ADMIN_TITLES} />;
+  return (
+    <>
+      <PortalStack base="/admin" titles={{ ...ADMIN_TITLES, alerts: tl('Needs attention'), search: tl('Search') }} headerRight={() => <AdminHeaderRight />} />
+      <SeenTracker />
+    </>
+  );
 }

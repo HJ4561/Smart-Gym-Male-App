@@ -151,6 +151,17 @@ export default function Profile() {
               <Txt color={C.onSurfaceVariant} style={{ fontSize: 12 }}>{tl('Scanned:')} {formatDay(dexa.scan_date)}</Txt>
             </>
           )}
+          {(dexaHistory || []).length > 1 ? (() => {
+            const scans = [...dexaHistory].sort((a, b) => String(a.scan_date).localeCompare(String(b.scan_date)));
+            const a = scans[0]; const b = scans[scans.length - 1];
+            const d = (k) => (Number(b[k]) - Number(a[k])).toFixed(1);
+            return (
+              <Row gap={S.lg} style={{ marginTop: 6 }}>
+                <View><Label>{tl('Lean Mass Change')}</Label><Txt v="titleMd" color={d('lean_mass_kg') >= 0 ? C.success : C.error}>{d('lean_mass_kg') > 0 ? '+' : ''}{d('lean_mass_kg')} kg</Txt></View>
+                <View><Label>{tl('Body Fat Change')}</Label><Txt v="titleMd" color={d('body_fat_percent') <= 0 ? C.success : C.error}>{d('body_fat_percent') > 0 ? '+' : ''}{d('body_fat_percent')}%</Txt></View>
+              </Row>
+            );
+          })() : null}
           {(dexaHistory || []).length > 1 ? (
             <View style={{ gap: 4, marginTop: 6 }}>
               <Label>{tl('History')}</Label>

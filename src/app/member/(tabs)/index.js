@@ -14,7 +14,8 @@ import QrScanner from '../../../components/QrScanner';
 import { machineTagFrom } from '../../../utils/machineQr';
 import { appPath } from '../../../utils/links';
 import { formatDate, formatNumber, formatDateTime } from '../../../utils/format';
-import { getLocalized, tl, isAr } from '../../../i18n';
+import { getLocalized, tl } from '../../../i18n';
+import { LOCKER_CREDIT_ENABLED } from '../../../config/features';
 import { Screen, Card, Txt, Label, Row, Stat, StatGrid, Button, Field, Badge, Progress, Icon, Section, Empty, LinkText, C, S, R } from '../../../ui';
 import { toast, toastError } from '../../../ui/feedback';
 
@@ -128,6 +129,7 @@ function Referral() {
         <Button small icon="share" title={tl('Share')} onPress={() => Share.share({ message: `${tl('Join me at Smart Gym')} ${data.link}` })} />
       </Row>
       <Txt color={C.onSurfaceVariant} style={{ fontSize: 11 }}>{tl('Your code: {0} · The credit arrives once the gym approves their membership.', { 0: data.code })}</Txt>
+      {!LOCKER_CREDIT_ENABLED ? <Txt color={C.onSurfaceVariant} style={{ fontSize: 11 }}>{tl('It’s saved for you and ready when locker credit launches.')}</Txt> : null}
     </Card>
   );
 }
@@ -180,6 +182,13 @@ export default function MemberHome() {
           : tl('Start your first workout to begin tracking progress.')}
       </Txt>
 
+      <Row wrap gap={6} style={{ marginBottom: S.md }}>
+        {[['qr_code_scanner', tl('Scan Machine QR'), () => setScan(true)], ['badge', tl('Show My Pass'), () => router.push('/member/profile')],
+          ['restaurant', tl('Log Meal'), () => router.push('/member/nutritionists')], ['shopping_bag', tl('Open Shop'), () => router.push('/member/shop')],
+          ['credit_card', tl('Membership & Payments'), () => router.push('/member/payments')]].map(([icon, label, fn]) => (
+          <Button key={label} small variant="secondary" icon={icon} title={label} onPress={fn} />
+        ))}
+      </Row>
       <Card accent="brand" style={{ flexDirection: 'row', alignItems: 'center', gap: S.sm, marginBottom: S.md }}>
         <Icon name="local_fire_department" size={30} color={C.primaryContainer} />
         <View style={{ flex: 1 }}>

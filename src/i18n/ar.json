@@ -2988,5 +2988,8 @@
   "{0} yrs": "{0} سنوات",
   "{0} — refund or follow up in Shop Orders": "{0} — استرد المبلغ أو تابع في طلبات المتجر",
   "months": "أشهر",
-  "day": "يوم"
+  "day": "يوم",
+  "Type at least 2 letters.": "اكتب حرفين على الأقل.",
+  "Page not found": "الصفحة غير موجودة",
+  "This page isn’t in the app. Go back to your dashboard to continue.": "هذه الصفحة غير موجودة في التطبيق. ارجع إلى لوحتك للمتابعة."
 }

@@ -62,6 +62,7 @@ export default function ChangePasswordForm({ forced, onDone }) {
           </Row>
         ))}
       </View>
+      <Txt color={C.onSurfaceVariant} style={{ fontSize: 11, marginBottom: S.sm }}>{tl('Very common passwords, or ones too close to your name or email, are also rejected.')}</Txt>
       {errors.form ? <ErrorBox message={errors.form} /> : null}
       <Button title={saving ? tl('Saving…') : tl('Change password')} icon="lock_reset" loading={saving} disabled={!ready} onPress={submit} full />
     </View>
