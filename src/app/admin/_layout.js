@@ -9,7 +9,6 @@ export const ADMIN_TITLES = {
   classes: tl('Classes'), zatca: tl('ZATCA e-invoicing'), reports: tl('Reports'), 'site-content': tl('Site Content'),
   'site-lists': tl('Facilities & Articles'), 'site-plans': tl('Membership Plans'), 'site-inbox': tl('Website Inbox'),
   'missing-arabic': tl('Missing Arabic'), settings: tl('Settings'), security: tl('Security'), 'change-password': tl('Change password'),
-  'members/[id]': tl('Member'),
 };
 
 export default function AdminLayout() {
