@@ -51,6 +51,7 @@ function Guard() {
   useEffect(() => {
     if (loading) return;
     const top = segments[0];
+    if (top === 'reset-password') return;   // the emailed link works signed in or out
     if (!user) {
       if (!PUBLIC.has(top)) router.replace('/login');
       return;
