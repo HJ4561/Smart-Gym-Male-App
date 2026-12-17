@@ -1,24 +1,79 @@
 {
   "expo": {
-    "name": "smart-gym-male-app-tmp",
-    "slug": "smart-gym-male-app-tmp",
+    "name": "Smart Gym",
+    "slug": "smart-gym-male",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.smartgym.male"
     },
     "android": {
+      "package": "com.smartgym.male",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#e51937",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "permissions": [
+        "android.permission.CAMERA"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-secure-store",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#131314"
+        }
+      ],
+      "expo-sharing",
+      "expo-video",
+      "expo-web-browser",
+      "@react-native-community/datetimepicker",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Smart Gym uses the camera to scan machine QR codes and member passes.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": true
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Smart Gym uses your photos for your profile picture and uploads.",
+          "cameraPermission": "Smart Gym uses the camera to take photos."
+        }
+      ]
+    ],
+    "scheme": "smartgym",
+    "backgroundColor": "#131314",
+    "description": "Smart Gym (male gym): member, admin, coach, front desk, shop and nutrition portals.",
+    "extra": {
+      "apiUrl": "https://gym-backend-xi-seven.vercel.app/api",
+      "publicSite": "https://smart-gym-three.vercel.app",
+      "portalSite": "https://gym-member-and-admin.vercel.app"
+    },
+    "experiments": {
+      "typedRoutes": false
     }
   }
 }
