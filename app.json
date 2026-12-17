@@ -70,7 +70,15 @@
     "extra": {
       "apiUrl": "https://gym-backend-xi-seven.vercel.app/api",
       "publicSite": "https://smart-gym-three.vercel.app",
-      "portalSite": "https://gym-member-and-admin.vercel.app"
+      "portalSite": "https://gym-member-and-admin.vercel.app",
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "87d22902-953f-42ca-8fde-3e85a73053e0"
+      }
     },
     "experiments": {
       "typedRoutes": false
