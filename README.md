@@ -53,3 +53,20 @@ npx eslint src                                  # lint
 npx expo export --platform android              # make sure it bundles
 npx expo start --web                            # quick look in a browser (payments open on the phone only)
 ```
+
+## Updates without reinstalling (EAS Update)
+
+Screen, text and logic changes (anything in `src/`) reach installed apps without a new APK:
+
+```bash
+npx eas-cli@latest update --channel preview --message "What changed"      # phones with the preview APK
+npx eas-cli@latest update --channel production --message "What changed"   # Play Store build
+```
+
+Phones download it the next time the app opens (or comes back to the front) and show
+"A new version of the app is ready — Restart"; otherwise it's used on the next launch.
+
+A **new build** is still needed after native changes: a new package in `package.json` that has native
+code, permissions, plugins or other settings in `app.json`/`app.config.js`, icons or splash. The
+runtime version is a fingerprint of the native side, so an update is never delivered to a build it
+doesn't fit — if `eas update` reports a new runtime, make a new build first.

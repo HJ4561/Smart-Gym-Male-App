@@ -15,6 +15,7 @@ import { Tajawal_400Regular, Tajawal_700Bold, Tajawal_800ExtraBold } from '@expo
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider, useAuth } from '../context/auth';
 import { FeedbackHost } from '../ui/feedback';
+import UpdateBanner from '../components/UpdateBanner';
 import { C } from '../ui/theme';
 import { homeFor, isStaff, isCoach, isDesk, isShop, isNutritionist } from '../utils/roleHome';
 
@@ -83,6 +84,7 @@ export default function RootLayout() {
         <StatusBar style="light" />
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.surface }, animation: 'fade' }} />
         <Guard />
+        <UpdateBanner />
         <FeedbackHost />
       </AuthProvider>
     </SafeAreaProvider>

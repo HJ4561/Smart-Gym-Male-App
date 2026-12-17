@@ -2992,5 +2992,8 @@
   "Type at least 2 letters.": "اكتب حرفين على الأقل.",
   "Page not found": "الصفحة غير موجودة",
   "This page isn’t in the app. Go back to your dashboard to continue.": "هذه الصفحة غير موجودة في التطبيق. ارجع إلى لوحتك للمتابعة.",
-  "At least 8 characters": "8 أحرف على الأقل"
+  "At least 8 characters": "8 أحرف على الأقل",
+  "A new version of the app is ready.": "إصدار جديد من التطبيق جاهز.",
+  "Restart": "إعادة التشغيل",
+  "updated": "حُدّث"
 }

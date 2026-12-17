@@ -1,6 +1,8 @@
 // src/components/Portal.js — the frame every portal shares: bottom tabs, a header with the
 // notification bell, and the "More" menu (every page of the portal, the account, language, sign out).
 import { useCallback, useEffect, useState } from 'react';
+import Constants from 'expo-constants';
+import * as Updates from 'expo-updates';
 import { Linking, Pressable, Text, View } from 'react-native';
 import { Stack, Tabs, useFocusEffect, useRouter } from 'expo-router';
 import { notificationsService, NOTIFICATIONS_CHANGED } from '../services/notificationsService';
@@ -130,7 +132,7 @@ export function MoreMenu({ groups, portalName, badges = {} }) {
       <Card onPress={signOut}>
         <Row gap={10}><Icon name="logout" color={C.error} /><Txt v="titleMd" color={C.error}>{tl('Sign out')}</Txt></Row>
       </Card>
-      <Txt color={C.outline} style={{ textAlign: 'center', marginTop: S.lg, fontSize: 11 }}>Smart Gym · {tl('Male gym')} · v1.0.0</Txt>
+      <Txt color={C.outline} style={{ textAlign: 'center', marginTop: S.lg, fontSize: 11 }}>Smart Gym · {tl('Male gym')} · v{Constants.expoConfig?.version || '1.0.0'}{Updates.isEnabled && !Updates.isEmbeddedLaunch && Updates.createdAt ? ` · ${tl('updated')} ${Updates.createdAt.toISOString().slice(0, 10)}` : ''}</Txt>
     </Screen>
   );
 }
