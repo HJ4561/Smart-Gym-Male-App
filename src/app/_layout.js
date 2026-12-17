@@ -3,6 +3,7 @@
 import '../lib/storage';
 import { useEffect } from 'react';
 import { Pressable, Text, View } from 'react-native';
+import { usePush } from '../lib/push';
 import { tl } from '../i18n';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -45,6 +46,7 @@ const PUBLIC = new Set(['login', 'forgot-password']);
 
 function Guard() {
   const { user, loading } = useAuth();
+  usePush(loading ? null : user);
   const segments = useSegments();
   const router = useRouter();
 

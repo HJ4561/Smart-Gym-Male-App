@@ -1,6 +1,7 @@
 // src/context/auth.js — who is signed in (useAuth()). Same flow as the portal: password, then
 // 2-step code when it applies; a forced password change first; one sign-in for every role.
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { unregisterPush } from '../lib/push';
 import { authService } from '../services/authService';
 import { on } from '../lib/events';
 import { clearSession } from '../services/api';
@@ -50,6 +51,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   const logout = useCallback(async () => {
+    await unregisterPush();   // this phone stops getting this account's notifications
     await authService.logout();
     setUser(null);
   }, []);

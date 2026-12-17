@@ -84,6 +84,14 @@
           "photosPermission": "Smart Gym uses your photos for your profile picture and uploads.",
           "cameraPermission": "Smart Gym uses the camera to take photos."
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/android-icon-monochrome.png",
+          "color": "#e51937",
+          "defaultChannel": "default"
+        }
       ]
     ],
     "scheme": "smartgym",
