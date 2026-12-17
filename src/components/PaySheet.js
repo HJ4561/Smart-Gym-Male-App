@@ -38,7 +38,7 @@ const formHtml = (p) => `<!doctype html><html lang="${lang}" dir="${lang === 'ar
       supported_networks: ['visa', 'mastercard', 'mada'],
       metadata: ${JSON.stringify(p.metadata || {})},
       language: ${JSON.stringify(lang)},
-      on_completed: function (payment) { send({ type: 'created', id: payment.id }); return new Promise(function (r) { setTimeout(r, 600); }); }
+      on_completed: async function (payment) { send({ type: 'created', id: payment.id }); await new Promise(function (r) { setTimeout(r, 600); }); }
     });
     send({ type: 'ready' });
   } catch (e) { send({ type: 'error', message: String(e && e.message || e) }); }
