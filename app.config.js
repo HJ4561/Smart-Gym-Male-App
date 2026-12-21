@@ -9,8 +9,8 @@ const path = require('path');
 
 const ROOT = __dirname; // eslint-disable-line no-undef
 
-// The female app's EAS project (expo.dev). Empty until `npx eas-cli init` has made it: see README.
-const FEMALE_PROJECT_ID = process.env.FEMALE_EAS_PROJECT_ID || '';
+// The female app's EAS project (expo.dev: @hamnajm/smart-gym-female).
+const FEMALE_PROJECT_ID = process.env.FEMALE_EAS_PROJECT_ID || 'd84c42b6-1df1-465c-89a6-1394df12571d';
 const FEMALE_SITE = 'https://smart-gym-female.vercel.app';
 
 function female(config) {

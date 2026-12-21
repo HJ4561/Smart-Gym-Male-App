@@ -82,7 +82,7 @@ Preview locally (PowerShell): `$env:APP_VARIANT='female'; npx expo start`
 
 **One-time setup** — its own Expo project:
 1. PowerShell: `$env:APP_VARIANT='female'; npx eas-cli init` → create `@hamnajm/smart-gym-female`.
-   It prints a project ID; put it in `FEMALE_PROJECT_ID` in `app.config.js`.
+   Done: its project ID is in `FEMALE_PROJECT_ID` in `app.config.js`.
 2. Build: `npx eas-cli build -p android --profile female-preview` (APK) or `female-production` (Play Store).
 3. Updates: `$env:APP_VARIANT='female'; npx eas-cli update --channel preview --message "..."`
    (an update is per app: run it once without APP_VARIANT for the male app, once with it for the female).
