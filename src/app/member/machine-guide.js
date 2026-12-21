@@ -177,7 +177,7 @@ export default function MachineGuide() {
   return (
     <Screen onRefresh={pull} refreshing={refreshing}>
       <Label color={C.primary}>{tl('Machine QR Guide')}</Label>
-      <Txt v="headlineLg" upper>{tl('Exercise')} <Txt v="headlineLg" color={C.primaryContainer} upper>{tl('Catalog')}</Txt></Txt>
+      <Txt v="headlineLg" upper>{tl('Exercise')} <Txt v="headlineLg" color={C.brandText} upper>{tl('Catalog')}</Txt></Txt>
       <Txt color={C.onSurfaceVariant} style={{ marginBottom: S.md }}>{tl('Scan a machine\'s QR code or search to view usage instructions, technique cues, and video tutorials.')}</Txt>
       <Field label={tl('Machine code')} value={code} onChangeText={setCode} placeholder={tl('Printed under the machine\'s QR')} autoCapitalize="none" onSubmitEditing={() => lookup(code)}
         right={<Row gap={4} style={{ marginEnd: 6 }}><Button small title={searching ? tl('Searching...') : tl('Lookup')} loading={searching} onPress={() => lookup(code)} /><Button small variant="secondary" icon="qr_code_scanner" onPress={() => setScanning(true)} /></Row>} />

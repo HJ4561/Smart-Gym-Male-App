@@ -24,6 +24,27 @@
         "buildType": "app-bundle"
       },
       "channel": "production"
+    },
+    "female-preview": {
+      "extends": "preview",
+      "env": {
+        "APP_VARIANT": "female"
+      },
+      "channel": "preview"
+    },
+    "female-production": {
+      "extends": "production",
+      "env": {
+        "APP_VARIANT": "female"
+      },
+      "channel": "production"
+    },
+    "female-development": {
+      "extends": "development",
+      "env": {
+        "APP_VARIANT": "female"
+      },
+      "channel": "development"
     }
   },
   "submit": {

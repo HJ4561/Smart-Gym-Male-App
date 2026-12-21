@@ -35,7 +35,7 @@ export default function DateField({ label, value, onChange, mode = 'date', error
       <View style={[{ gap: 6, marginBottom: S.sm }, style]}>
         {label ? <Label>{label}</Label> : null}
         <TextInput value={value || ''} onChangeText={onChange} placeholder={mode === 'time' ? 'HH:MM' : mode === 'date' ? 'YYYY-MM-DD' : 'YYYY-MM-DDTHH:MM'}
-          placeholderTextColor="rgba(230,189,187,0.4)"
+          placeholderTextColor={C.placeholder}
           style={{ backgroundColor: C.surfaceLow, borderWidth: 1, borderColor: error ? C.error : C.surfaceHigh, borderRadius: R.lg, color: C.onSurface, padding: 12, textAlign: isAr ? 'right' : 'left' }} />
         {error ? <Txt color={C.error} style={{ fontSize: 12 }}>{error}</Txt> : null}
       </View>
@@ -66,7 +66,7 @@ export default function DateField({ label, value, onChange, mode = 'date', error
       {label ? <Label>{label}</Label> : null}
       <Pressable onPress={open} style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: C.surfaceLow, borderWidth: 1, borderColor: error ? C.error : C.surfaceHigh, borderRadius: R.lg, minHeight: 48, paddingStart: 12 }}>
         <Icon name={mode === 'time' ? 'schedule' : 'calendar-today'} size={18} color={C.primary} />
-        <Txt style={{ flex: 1, marginHorizontal: 10 }} color={value ? C.onSurface : 'rgba(230,189,187,0.5)'}>
+        <Txt style={{ flex: 1, marginHorizontal: 10 }} color={value ? C.onSurface : C.placeholderStrong}>
           {value ? shown(value, mode) : (placeholder || tl(mode === 'time' ? 'Pick a time' : 'Pick a date'))}
         </Txt>
         {clearable && value ? <IconBtn icon="close" size={18} onPress={() => onChange('')} label={tl('Clear')} /> : null}

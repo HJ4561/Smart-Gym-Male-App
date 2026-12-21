@@ -1,9 +1,9 @@
 // Links that open the app from outside (the password-reset email). Staff get
-// /admin/reset-password?… — same screen, so send both to /reset-password.
+// /admin/reset-password?… (and the female site also uses /member/reset-password) — same screen.
 export function redirectSystemPath({ path }) {
   try {
     const url = new URL(path, 'https://gym-member-and-admin.vercel.app');
-    if (url.pathname === '/admin/reset-password' || url.pathname === '/admin/reset-password/') {
+    if (/^\/(admin|member)\/reset-password\/?$/.test(url.pathname)) {
       return `/reset-password${url.search}`;
     }
     return path;

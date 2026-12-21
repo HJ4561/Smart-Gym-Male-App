@@ -110,7 +110,7 @@ function ReceiptLogo({ s, isAdmin, onSaved }) {
 function Step({ n, title, done, active, children }) {
   return (
     <Card accent={active ? 'brand' : done ? 'good' : undefined} style={{ gap: 6, marginBottom: S.sm, opacity: active || done ? 1 : 0.6 }}>
-      <Row><View style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: done ? C.success : active ? C.primaryContainer : C.surfaceHighest, alignItems: 'center', justifyContent: 'center' }}>{done ? <Icon name="check" size={16} color="#fff" /> : <Txt v="labelMd" color="#fff">{n}</Txt>}</View><Txt v="titleMd" style={{ flex: 1 }}>{title}</Txt></Row>
+      <Row><View style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: done ? C.success : active ? C.primaryContainer : C.surfaceHighest, alignItems: 'center', justifyContent: 'center' }}>{done ? <Icon name="check" size={16} color={C.onPrimaryContainer} /> : <Txt v="labelMd" color={C.onPrimaryContainer}>{n}</Txt>}</View><Txt v="titleMd" style={{ flex: 1 }}>{title}</Txt></Row>
       {active ? children : null}
     </Card>
   );

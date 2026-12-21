@@ -12,12 +12,13 @@ import { formatSAR } from '../../../utils/money';
 import { getLocalized, tl } from '../../../i18n';
 import { Screen, Card, Txt, Label, Row, Button, Badge, Chips, SearchBar, Select, Empty, Loading, Icon, Avatar, C, S } from '../../../ui';
 import { toast, toastError } from '../../../ui/feedback';
+import { BRAND } from '../../../variant';
 
 const SORTS = [{ value: 'rating', label: tl('Top Rated') }, { value: 'price', label: tl('Price: Low to High') }, { value: '-price', label: tl('Price: High to Low') }];
 
 export function CourseCard({ course, enrolled, onEnroll, onOpen }) {
   const image = course.cover_image_url || course.image;
-  const trainer = course.trainer_name || 'Smart Gym';
+  const trainer = course.trainer_name || BRAND;
   return (
     <Card onPress={onOpen} style={{ padding: 0, overflow: 'hidden' }}>
       <View style={{ height: 150, backgroundColor: C.surfaceHigh }}>

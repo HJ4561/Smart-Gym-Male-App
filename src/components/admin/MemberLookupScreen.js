@@ -98,7 +98,7 @@ export default function MemberLookupScreen() {
           {result.facilities?.length ? result.facilities.map((f) => <Txt key={f.name}>{f.name} {tl('· until')} {formatDate(f.expires_on)}</Txt>) : <Txt color={C.onSurfaceVariant}>{tl('None — gym floor only')}</Txt>}
 
           {result.active_check_in ? (
-            <Card style={{ alignItems: 'center', gap: 6, backgroundColor: 'rgba(74,222,128,0.08)' }}>
+            <Card style={{ alignItems: 'center', gap: 6, backgroundColor: C.successBg }}>
               <Row gap={6}><View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: C.success }} /><Txt v="labelMd" color={C.success} upper>{tl('Session Active')}</Txt></Row>
               <Txt v="displayXl">{dur(elapsed)}</Txt>
               <Button variant="danger" icon="stop" title={tl('End Timer')} loading={busy} onPress={end} />

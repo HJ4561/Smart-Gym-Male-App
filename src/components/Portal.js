@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import Constants from 'expo-constants';
 import * as Updates from 'expo-updates';
+import { BRAND, FEMALE } from '../variant';
 import { Linking, Pressable, Text, View } from 'react-native';
 import { Stack, Tabs, useFocusEffect, useRouter } from 'expo-router';
 import { notificationsService, NOTIFICATIONS_CHANGED } from '../services/notificationsService';
 import { on } from '../lib/events';
 import { useAuth } from '../context/auth';
-import { Avatar, Icon, IconBtn, Screen, Txt, Card, Row, C, F, S, T } from '../ui';
+import { Avatar, Icon, IconBtn, Screen, Txt, Card, Row, C, F, S, T, brand } from '../ui';
 import { confirm } from '../ui/feedback';
 import LangToggle from './LangToggle';
 import { tl, isAr } from '../i18n';
@@ -75,7 +76,7 @@ export function PortalTabs({ base, tabs, title, headerRight }) {
             headerTitle: t.headerTitle || (t.name === 'index' ? title : t.title),
             href: t.hidden ? null : undefined,
             tabBarBadge: t.badge ? (t.badge > 99 ? '99+' : t.badge) : undefined,
-            tabBarBadgeStyle: { backgroundColor: C.primaryContainer, color: '#fff', fontSize: 10 },
+            tabBarBadgeStyle: { backgroundColor: C.primaryContainer, color: C.onPrimaryContainer, fontSize: 10 },
             tabBarIcon: ({ color }) => <Icon name={t.icon} color={color} size={23} />,
           }} />
       ))}
@@ -86,11 +87,11 @@ export function PortalTabs({ base, tabs, title, headerRight }) {
 function MenuItem({ item, onPress, badge }) {
   return (
     <Pressable onPress={onPress} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 13, paddingHorizontal: 4, opacity: pressed ? 0.6 : 1 })}>
-      <View style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: 'rgba(229,25,55,0.12)', alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: brand(0.12), alignItems: 'center', justifyContent: 'center' }}>
         <Icon name={item.icon} size={20} color={C.primary} />
       </View>
       <Text style={[T.titleMd, { color: C.onSurface, flex: 1, textAlign: isAr ? 'right' : 'left' }]}>{item.label}</Text>
-      {badge ? <View style={{ minWidth: 22, paddingHorizontal: 6, height: 20, borderRadius: 10, backgroundColor: C.primaryContainer, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: '#fff', fontFamily: F.bold, fontSize: 11 }}>{badge > 99 ? '99+' : badge}</Text></View> : null}
+      {badge ? <View style={{ minWidth: 22, paddingHorizontal: 6, height: 20, borderRadius: 10, backgroundColor: C.primaryContainer, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: C.onPrimaryContainer, fontFamily: F.bold, fontSize: 11 }}>{badge > 99 ? '99+' : badge}</Text></View> : null}
       <Icon name={isAr ? 'chevron-left' : 'chevron-right'} size={22} color={C.outline} />
     </Pressable>
   );
@@ -132,7 +133,7 @@ export function MoreMenu({ groups, portalName, badges = {} }) {
       <Card onPress={signOut}>
         <Row gap={10}><Icon name="logout" color={C.error} /><Txt v="titleMd" color={C.error}>{tl('Sign out')}</Txt></Row>
       </Card>
-      <Txt color={C.outline} style={{ textAlign: 'center', marginTop: S.lg, fontSize: 11 }}>Smart Gym · {tl('Male gym')} · v{Constants.expoConfig?.version || '1.0.0'}{Updates.isEnabled && !Updates.isEmbeddedLaunch && Updates.createdAt ? ` · ${tl('updated')} ${Updates.createdAt.toISOString().slice(0, 10)}` : ''}</Txt>
+      <Txt color={C.outline} style={{ textAlign: 'center', marginTop: S.lg, fontSize: 11 }}>{BRAND} · {FEMALE ? tl('Female gym') : tl('Male gym')} · v{Constants.expoConfig?.version || '1.0.0'}{Updates.isEnabled && !Updates.isEmbeddedLaunch && Updates.createdAt ? ` · ${tl('updated')} ${Updates.createdAt.toISOString().slice(0, 10)}` : ''}</Txt>
     </Screen>
   );
 }

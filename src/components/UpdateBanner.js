@@ -28,7 +28,7 @@ function Banner() {
     <View style={{ position: 'absolute', left: 12, right: 12, bottom: insets.bottom + 70, backgroundColor: C.surfaceHigh, borderColor: C.primaryContainer, borderWidth: 1, borderRadius: 10, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 10, elevation: 8 }}>
       <Text style={{ flex: 1, color: C.onSurface, fontFamily: F.bold }}>{tl('A new version of the app is ready.')}</Text>
       <Pressable onPress={() => Updates.reloadAsync().catch(() => {})} style={{ backgroundColor: C.primaryContainer, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 6 }}>
-        <Text style={{ color: '#fff', fontFamily: F.bold }}>{tl('Restart')}</Text>
+        <Text style={{ color: C.onPrimaryContainer, fontFamily: F.bold }}>{tl('Restart')}</Text>
       </Pressable>
     </View>
   );

@@ -1,5 +1,5 @@
-// src/services/api.js — the male portal's API client, for the phone.
-// Same endpoints, JWT and refresh as the website. Every request says it is the male gym
+// src/services/api.js — the portal's API client, for the phone.
+// Same endpoints, JWT and refresh as the website. Every request says which gym it is (male or female app)
 // (X-Gym-Side) and the app's language. An expired sign-in or a forced password change is
 // announced on the event bus; the root layout moves the screen.
 import axios from 'axios';
@@ -15,7 +15,7 @@ const api = axios.create({
     'Content-Type': 'application/json',
     'Accept-Language': lang,
     // Browsers are placed by their Origin; the app has none, so it names its gym. (Not sent from the
-    // web preview: the browser's Origin already says male and CORS doesn't list this header.)
+    // web preview: the browser's Origin decides the side there, and CORS doesn't list this header.)
     ...(Platform.OS !== 'web' ? { 'X-Gym-Side': GYM_SIDE } : {}),
   },
 });

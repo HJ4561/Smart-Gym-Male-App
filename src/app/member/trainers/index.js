@@ -66,7 +66,7 @@ export default function Trainers() {
                     <Row gap={4}><Txt v="titleLg" numberOfLines={1}>{name}</Txt>{t.is_verified ? <Icon name="verified" size={16} color={C.info} /> : null}</Row>
                     <Txt color={C.onSurfaceVariant} style={{ fontSize: 12 }} numberOfLines={1}>{getLocalized(t, 'title')}{getLocalized(t, 'credentials') ? ` · ${getLocalized(t, 'credentials')}` : ''}</Txt>
                     <Row gap={8}>
-                      {t.total_reviews > 0 ? <Row gap={2}><Icon name="star" size={14} color="#fbbf24" /><Txt v="labelMd">{Number(t.rating).toFixed(1)} ({t.total_reviews})</Txt></Row> : <Txt v="labelMd" color={C.primary}>{tl('New coach')}</Txt>}
+                      {t.total_reviews > 0 ? <Row gap={2}><Icon name="star" size={14} color={C.star} /><Txt v="labelMd">{Number(t.rating).toFixed(1)} ({t.total_reviews})</Txt></Row> : <Txt v="labelMd" color={C.primary}>{tl('New coach')}</Txt>}
                       {t.years_experience > 0 ? <Txt v="labelMd" color={C.onSurfaceVariant}>{tl('{n} yrs experience', { n: t.years_experience })}</Txt> : null}
                     </Row>
                   </View>

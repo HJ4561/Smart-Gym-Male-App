@@ -70,3 +70,22 @@ A **new build** is still needed after native changes: a new package in `package.
 code, permissions, plugins or other settings in `app.json`/`app.config.js`, icons or splash. The
 runtime version is a fingerprint of the native side, so an update is never delivered to a build it
 doesn't fit — if `eas update` reports a new runtime, make a new build first.
+
+## The female gym app (same code)
+
+This project builds two apps. Without settings it is the **male** app (`com.smartgym.male`, red/dark).
+With `APP_VARIANT=female` it is the **female** app: SMARTGYM Women (`com.smartgym.female`), the female
+website's gold/cream look and Times-style font, the female site's links, and only female-side data
+(every request says `X-Gym-Side: female`). `src/variant.js` and `app.config.js` hold the differences.
+
+Preview locally (PowerShell): `$env:APP_VARIANT='female'; npx expo start`
+
+**One-time setup** — its own Expo project:
+1. PowerShell: `$env:APP_VARIANT='female'; npx eas-cli init` → create `@hamnajm/smart-gym-female`.
+   It prints a project ID; put it in `FEMALE_PROJECT_ID` in `app.config.js`.
+2. Build: `npx eas-cli build -p android --profile female-preview` (APK) or `female-production` (Play Store).
+3. Updates: `$env:APP_VARIANT='female'; npx eas-cli update --channel preview --message "..."`
+   (an update is per app: run it once without APP_VARIANT for the male app, once with it for the female).
+4. Reset-password links open the app once the female website serves `/.well-known/assetlinks.json`
+   with the female app's SHA-256 fingerprint (`npx eas-cli credentials -p android`, female profile).
+5. Push: Firebase Android app `com.smartgym.female` → save its file as `google-services.female.json`.

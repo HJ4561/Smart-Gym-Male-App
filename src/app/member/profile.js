@@ -17,6 +17,7 @@ import { formatDate, formatRemaining, formatDay, formatNumber } from '../../util
 import { getLocalized, tl, locale } from '../../i18n';
 import { Screen, Card, Txt, Label, Row, Button, Badge, Section, Empty, Loading, Avatar, Stat, StatGrid, Icon, C, S } from '../../ui';
 import { toast, confirm } from '../../ui/feedback';
+import { BRAND } from '../../variant';
 
 function AvatarPicker({ user }) {
   const { refreshUser } = useAuth();
@@ -83,7 +84,7 @@ function DigitalPass({ user, membership }) {
       {error ? <Txt color={C.error}>{error}</Txt> : null}
       <Button icon="fullscreen" title={tl('Show at the desk')} disabled={!pass} onPress={() => setFull(true)} full />
       <Modal visible={full} transparent animationType="fade" onRequestClose={() => setFull(false)}>
-        <Pressable onPress={() => setFull(false)} style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.92)', alignItems: 'center', justifyContent: 'center', gap: S.md }}>
+        <Pressable onPress={() => setFull(false)} style={{ flex: 1, backgroundColor: C.modalDim, alignItems: 'center', justifyContent: 'center', gap: S.md }}>
           {qr(280)}
           <Txt v="titleLg">{holder}</Txt>
           <Txt color={C.onSurfaceVariant}>{tier} {tl('· refreshes in')} {left}{tl('s · tap to close')}</Txt>
@@ -106,7 +107,7 @@ export default function Profile() {
   const list = Array.isArray(prs) ? prs : [];
 
   const exportData = () => Share.share({
-    title: 'Smart Gym',
+    title: BRAND,
     message: JSON.stringify({
       exported_at: new Date().toISOString(),
       profile: { name, email: user?.email, phone: user?.phone, member_since: user?.created_at },

@@ -6,6 +6,7 @@ import { I18nManager } from 'react-native';
 import { reloadAppAsync } from 'expo';
 import '../lib/storage';
 import AR from './ar.json';
+import { BRAND, FEMALE } from '../variant';
 
 const KEY = 'sg-lang';
 const read = () => {
@@ -26,6 +27,7 @@ export function tl(text, vars) {
   if (text == null) return text;
   let out = isAr ? (AR[text] ?? AR[String(text).trim()] ?? text) : text;
   if (vars) Object.entries(vars).forEach(([k, v]) => { out = String(out).split(`{${k}}`).join(v); });
+  if (FEMALE && typeof out === 'string') out = out.replace(/Smart Gym/g, BRAND);   // the female brand's spelling
   return out;
 }
 

@@ -98,8 +98,8 @@ export default function BookingPanel({ trainer }) {
                 return (
                   <Pressable key={id} disabled={!works} onPress={() => setDay(id)}
                     style={{ width: 54, paddingVertical: 8, borderRadius: R.lg, alignItems: 'center', backgroundColor: on ? C.primaryContainer : C.surfaceContainer, opacity: works ? 1 : 0.35, borderWidth: 1, borderColor: on ? C.primaryContainer : C.surfaceHigh }}>
-                    <Txt v="labelMd" color={on ? '#fff' : C.onSurfaceVariant}>{d.toLocaleDateString(locale, { weekday: 'short' })}</Txt>
-                    <Txt v="titleLg" color={on ? '#fff' : C.onSurface}>{d.getDate()}</Txt>
+                    <Txt v="labelMd" color={on ? C.onPrimaryContainer : C.onSurfaceVariant}>{d.toLocaleDateString(locale, { weekday: 'short' })}</Txt>
+                    <Txt v="titleLg" color={on ? C.onPrimaryContainer : C.onSurface}>{d.getDate()}</Txt>
                   </Pressable>
                 );
               })}
@@ -109,7 +109,7 @@ export default function BookingPanel({ trainer }) {
               <Row wrap gap={6}>
                 {slots.map((s) => (
                   <Pressable key={s.start} onPress={() => setSlot(s)} style={{ paddingHorizontal: 14, paddingVertical: 9, borderRadius: R.lg, backgroundColor: slot?.start === s.start ? C.primaryContainer : C.surfaceContainer, borderWidth: 1, borderColor: C.surfaceHigh }}>
-                    <Txt v="labelLg" color={slot?.start === s.start ? '#fff' : C.onSurface}>{s.label}</Txt>
+                    <Txt v="labelLg" color={slot?.start === s.start ? C.onPrimaryContainer : C.onSurface}>{s.label}</Txt>
                   </Pressable>
                 ))}
               </Row>

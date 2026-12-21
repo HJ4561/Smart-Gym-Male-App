@@ -13,6 +13,7 @@ import { emit } from './events';
 import { appPath } from '../utils/links';
 import { homeFor } from '../utils/roleHome';
 import { C } from '../ui/theme';
+import { BRAND } from '../variant';
 
 const KEY = 'push_token';
 const native = Platform.OS === 'android' || Platform.OS === 'ios';
@@ -27,7 +28,7 @@ if (native) {
 async function channel() {
   if (Platform.OS !== 'android') return;
   await Notifications.setNotificationChannelAsync('default', {
-    name: 'Smart Gym',
+    name: BRAND,
     importance: Notifications.AndroidImportance.HIGH, // eslint-disable-line import/namespace
     vibrationPattern: [0, 250, 150, 250],
     lightColor: C.primaryContainer,

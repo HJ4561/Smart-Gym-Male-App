@@ -9,6 +9,7 @@ import { fieldErrors, errorMessage } from '../utils/apiError';
 import { tl } from '../i18n';
 import { Txt, Button, Field, Check, Card, Icon, LinkText, Row, Badge, C, S } from '../ui';
 import { toast } from '../ui/feedback';
+import { BRAND } from '../variant';
 
 export function CodeInput({ value, onChange, error, backup }) {
   return (
@@ -31,7 +32,7 @@ export function BackupCodes({ codes, onContinue, continueLabel = tl('Continue') 
       </Card>
       <Row>
         <Button title={tl('Copy')} icon="content-copy" variant="secondary" small onPress={async () => { await Clipboard.setStringAsync(codes.join('\n')); toast.success(tl('Copied')); }} />
-        <Button title={tl('Share')} icon="share" variant="secondary" small onPress={() => Share.share({ title: 'Smart Gym backup codes', message: `Smart Gym backup codes\n\n${codes.join('\n')}` })} />
+        <Button title={tl('Share')} icon="share" variant="secondary" small onPress={() => Share.share({ title: `${BRAND} backup codes`, message: `${BRAND} backup codes\n\n${codes.join('\n')}` })} />
       </Row>
       <Check label={tl('I saved these codes somewhere safe')} value={saved} onChange={setSaved} />
       <Button title={continueLabel} disabled={!saved} onPress={onContinue} full />

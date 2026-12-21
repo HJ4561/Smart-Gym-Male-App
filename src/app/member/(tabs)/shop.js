@@ -134,7 +134,7 @@ export default function MemberShop() {
         {LOCKER_CREDIT_ENABLED ? tl('Order here, pay by card, STC Pay or locker credit, and collect from your locker or the front desk.') : tl('Order here, pay by card or STC Pay, and collect from your locker or the front desk.')}
       </Txt>
       <Card onPress={() => setCartOpen(true)} accent="brand" style={{ flexDirection: 'row', alignItems: 'center', gap: S.sm, marginBottom: S.md }}>
-        <View><Icon name="shopping_bag" size={28} color={C.primary} />{count ? <View style={{ position: 'absolute', top: -6, right: -8, backgroundColor: C.primaryContainer, borderRadius: 9, minWidth: 18, alignItems: 'center' }}><Txt v="labelMd" color="#fff">{count}</Txt></View> : null}</View>
+        <View><Icon name="shopping_bag" size={28} color={C.primary} />{count ? <View style={{ position: 'absolute', top: -6, right: -8, backgroundColor: C.primaryContainer, borderRadius: 9, minWidth: 18, alignItems: 'center' }}><Txt v="labelMd" color={C.onPrimaryContainer}>{count}</Txt></View> : null}</View>
         <View style={{ flex: 1 }}><Txt v="titleMd">{tl('Your cart')}</Txt><Txt color={C.onSurfaceVariant} style={{ fontSize: 12 }}>{count} {tl('items ·')} {formatSAR(subtotal)}</Txt></View>
         <Icon name="arrow-forward" color={C.primary} />
       </Card>

@@ -47,7 +47,7 @@ export default function Login() {
       ) : (
         <View>
           <Badge label={tl('Secure Sign In')} icon="lock" tone="neutral" style={{ marginBottom: S.sm }} />
-          <Txt v="displayXl" upper style={{ fontSize: 38, lineHeight: 40 }}>{tl('Welcome Back,')} <Txt v="displayXl" color={C.primaryContainer} style={{ fontSize: 38, lineHeight: 40 }} upper>{tl('Athlete')}</Txt></Txt>
+          <Txt v="displayXl" upper style={{ fontSize: 38, lineHeight: 40 }}>{tl('Welcome Back,')} <Txt v="displayXl" color={C.brandText} style={{ fontSize: 38, lineHeight: 40 }} upper>{tl('Athlete')}</Txt></Txt>
           <Txt color={C.onSurfaceVariant} style={{ marginTop: 6, marginBottom: S.lg }}>{tl('Sign in with your member credentials to access your performance dashboard.')}</Txt>
 
           <Field label={tl('Email Address')} icon="alternate_email" value={form.email} onChangeText={change('email')} error={errors.email}

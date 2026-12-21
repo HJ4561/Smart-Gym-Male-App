@@ -175,7 +175,7 @@ export default function MemberHome() {
   return (
     <Screen onRefresh={() => { pull(); refetchHistory(); }} refreshing={refreshing}>
       <Badge label={`${tl('Member #')}${passId}`} tone="neutral" style={{ marginBottom: 6 }} />
-      <Txt v="displayXl" upper style={{ fontSize: 36, lineHeight: 38 }}>{tl('Welcome Back,')} <Txt v="displayXl" color={C.primaryContainer} upper style={{ fontSize: 36, lineHeight: 38 }}>{name}</Txt></Txt>
+      <Txt v="displayXl" upper style={{ fontSize: 36, lineHeight: 38 }}>{tl('Welcome Back,')} <Txt v="displayXl" color={C.brandText} upper style={{ fontSize: 36, lineHeight: 38 }}>{name}</Txt></Txt>
       <Txt color={C.onSurfaceVariant} style={{ marginBottom: S.md }}>
         {loading ? tl('Loading your telemetry...') : total > 0
           ? tl('You\'ve logged {0} workout{1} and moved {2} kg total.', { 0: total, 1: total === 1 ? '' : 's', 2: formatNumber(stats?.total_tonnage_all_time) })

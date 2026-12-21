@@ -7,10 +7,10 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Icon from './Icon';
-import { C, F, R, S, T, TONES, statusTone } from './theme';
+import { C, F, R, S, T, TONES, statusTone, brand } from './theme';
 import { tl, isAr } from '../i18n';
 
-export { Icon, C, F, R, S, T, TONES, statusTone };
+export { Icon, C, F, R, S, T, TONES, statusTone, brand };
 
 // ------------------------------------------------------------------ text
 export function Txt({ v = 'bodyMd', color = C.onSurface, style, upper, children, ...rest }) {
@@ -44,8 +44,8 @@ const BTN = {
   secondary: { bg: C.surfaceHigh, fg: C.onSurface, border: C.surfaceHighest },
   outline: { bg: 'transparent', fg: C.primary, border: C.outlineVariant },
   ghost: { bg: 'transparent', fg: C.onSurfaceVariant, border: 'transparent' },
-  danger: { bg: 'rgba(147,0,10,0.35)', fg: C.error, border: 'rgba(255,180,171,0.4)' },
-  success: { bg: 'rgba(74,222,128,0.14)', fg: C.success, border: 'rgba(74,222,128,0.4)' },
+  danger: { bg: C.dangerBg, fg: C.error, border: C.dangerBorder },
+  success: { bg: C.successBg, fg: C.success, border: C.successBorder },
 };
 
 export function Button({ title, icon, onPress, variant = 'primary', loading, disabled, small, full, style }) {
@@ -218,7 +218,7 @@ export function Notice({ children, tone = 'info', icon = 'info' }) {
 // ------------------------------------------------------------------ badges, stats
 export function Badge({ label, status, tone, icon, style, solid }) {
   const base = TONES[tone || statusTone(status ?? label)] || TONES.neutral;
-  const t = solid ? { bg: tone === 'brand' ? C.primaryContainer : 'rgba(14,14,15,0.85)', fg: '#fff', border: 'transparent' } : base;
+  const t = solid ? (tone === 'brand' ? { bg: C.primaryContainer, fg: C.onPrimaryContainer, border: 'transparent' } : { bg: 'rgba(14,14,15,0.85)', fg: '#fff', border: 'transparent' }) : base;
   const text = label ?? tl(String(status ?? '').replace(/_/g, ' '));
   return (
     <View style={[styles.badge, { backgroundColor: t.bg, borderColor: t.border }, style]}>
@@ -278,7 +278,7 @@ export function Stars({ value = 0, size = 16, onChange }) {
     <Row gap={2}>
       {[1, 2, 3, 4, 5].map((n) => (
         <Pressable key={n} disabled={!onChange} onPress={() => onChange?.(n)} hitSlop={4}>
-          <Icon name={n <= Math.round(value) ? 'star' : 'star-border'} size={size} color="#fbbf24" />
+          <Icon name={n <= Math.round(value) ? 'star' : 'star-border'} size={size} color={C.star} />
         </Pressable>
       ))}
     </Row>
@@ -297,7 +297,7 @@ export function Field({ label, value, onChangeText, error, icon, secure, multili
         <TextInput
           value={value == null ? '' : String(value)} onChangeText={onChangeText}
           secureTextEntry={secure && !show} multiline={multiline}
-          placeholderTextColor="rgba(230,189,187,0.4)"
+          placeholderTextColor={C.placeholder}
           onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
           style={[styles.input, multiline && { minHeight: 96, textAlignVertical: 'top' }, { textAlign: isAr ? 'right' : 'left' }, inputStyle]}
           {...rest}
@@ -315,7 +315,7 @@ export function SearchBar({ value, onChangeText, placeholder, style }) {
   return (
     <View style={[styles.inputWrap, { marginBottom: S.sm }, style]}>
       <Icon name="search" size={19} style={{ marginStart: 12 }} />
-      <TextInput value={value} onChangeText={onChangeText} placeholder={placeholder || tl('Search…')} placeholderTextColor="rgba(230,189,187,0.4)"
+      <TextInput value={value} onChangeText={onChangeText} placeholder={placeholder || tl('Search…')} placeholderTextColor={C.placeholder}
         style={[styles.input, { textAlign: isAr ? 'right' : 'left' }]} returnKeyType="search" autoCorrect={false} autoCapitalize="none" />
       {value ? <IconBtn icon="close" size={18} onPress={() => onChangeText('')} label={tl('Clear')} /> : null}
     </View>
@@ -383,7 +383,7 @@ export function Select({ label, value, options = [], onChange, placeholder, erro
     <View style={[{ gap: 6, marginBottom: S.sm }, style]}>
       {label ? <Label>{label}</Label> : null}
       <Pressable onPress={() => setOpen(true)} style={[styles.inputWrap, { paddingHorizontal: 12, minHeight: 48 }, error && { borderColor: C.error }]}>
-        <Txt style={{ flex: 1 }} color={current ? C.onSurface : 'rgba(230,189,187,0.5)'} numberOfLines={1}>
+        <Txt style={{ flex: 1 }} color={current ? C.onSurface : C.placeholderStrong} numberOfLines={1}>
           {current ? current.label : (placeholder || tl('Select…'))}
         </Txt>
         <Icon name="expand-more" size={22} />
@@ -399,7 +399,7 @@ export function Select({ label, value, options = [], onChange, placeholder, erro
         {shown.map((o) => {
           const on = String(o.value) === String(value);
           return (
-            <Pressable key={String(o.value)} style={[styles.option, on && { backgroundColor: 'rgba(229,25,55,0.12)' }]}
+            <Pressable key={String(o.value)} style={[styles.option, on && { backgroundColor: brand(0.12) }]}
               onPress={() => { onChange(o.value); setOpen(false); setQ(''); }}>
               <View style={{ flex: 1 }}>
                 <Txt v="titleMd" color={on ? C.primary : C.onSurface}>{o.label}</Txt>
@@ -450,19 +450,19 @@ const styles = StyleSheet.create({
   glow: Platform.select({
     ios: { shadowColor: C.primaryContainer, shadowOpacity: 0.45, shadowRadius: 12, shadowOffset: { width: 0, height: 0 } },
     android: { elevation: 4 },
-    default: { boxShadow: '0 0 20px rgba(229,25,55,0.4)' },
+    default: { boxShadow: `0 0 20px ${brand(0.4)}` },
   }),
   card: { backgroundColor: C.surfaceLow, borderColor: C.surfaceHigh, borderWidth: 1, borderRadius: R.xl, padding: S.md },
   rowLine: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.surfaceHighest },
-  emptyIcon: { width: 60, height: 60, borderRadius: 30, backgroundColor: 'rgba(229,25,55,0.12)', alignItems: 'center', justifyContent: 'center' },
-  errorBox: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: S.sm, borderRadius: R.lg, borderWidth: 1, borderColor: 'rgba(255,180,171,0.4)', backgroundColor: 'rgba(255,180,171,0.08)', marginBottom: S.sm },
+  emptyIcon: { width: 60, height: 60, borderRadius: 30, backgroundColor: brand(0.12), alignItems: 'center', justifyContent: 'center' },
+  errorBox: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: S.sm, borderRadius: R.lg, borderWidth: 1, borderColor: C.dangerBorder, backgroundColor: C.dangerBg, marginBottom: S.sm },
   notice: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, padding: S.sm, borderRadius: R.lg, borderWidth: 1, marginBottom: S.sm },
   badge: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 3, borderRadius: R.md, borderWidth: 1, alignSelf: 'flex-start' },
   badgeDot: { position: 'absolute', top: 2, right: 0, minWidth: 17, height: 17, borderRadius: 9, backgroundColor: C.primaryContainer, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 3 },
-  badgeDotText: { color: '#fff', fontSize: 10, fontFamily: F.bold },
+  badgeDotText: { color: C.onPrimaryContainer, fontSize: 10, fontFamily: F.bold },
   inputWrap: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.surfaceLow, borderWidth: 1, borderColor: C.surfaceHigh, borderRadius: R.lg, minHeight: 48 },
   input: { flex: 1, color: C.onSurface, fontFamily: F.body, fontSize: 15, paddingHorizontal: 12, paddingVertical: 11 },
-  chip: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, paddingVertical: 8, borderRadius: R.md, backgroundColor: '#131316', borderWidth: 1, borderColor: C.surfaceHigh },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, paddingVertical: 8, borderRadius: R.md, backgroundColor: C.chipBg, borderWidth: 1, borderColor: C.surfaceHigh },
   sheet: { backgroundColor: C.surfaceContainer, borderTopLeftRadius: 18, borderTopRightRadius: 18, borderTopWidth: 1, borderColor: C.surfaceHighest },
   grabber: { width: 44, height: 4, borderRadius: 2, backgroundColor: C.surfaceBright, alignSelf: 'center', marginVertical: 10 },
   option: { flexDirection: 'row', alignItems: 'center', gap: S.sm, paddingVertical: 13, paddingHorizontal: S.sm, borderRadius: R.lg },

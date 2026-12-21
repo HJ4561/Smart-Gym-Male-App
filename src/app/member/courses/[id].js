@@ -39,7 +39,7 @@ export default function CourseDetail() {
       <Stack.Screen options={{ title: getLocalized(c, 'title') }} />
       <View style={{ height: 210, backgroundColor: C.surfaceHigh }}>
         {c.cover_image_url ? <Image source={{ uri: c.cover_image_url }} style={{ width: '100%', height: '100%' }} /> : null}
-        <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: S.md, backgroundColor: 'rgba(14,14,15,0.7)' }}>
+        <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: S.md, backgroundColor: C.photoOverlay }}>
           <Label color={C.primary}>{categoryLabel(c.category)} · {LEVEL_LABEL[c.level] || c.level}</Label>
           <Txt v="headlineLg" upper>{getLocalized(c, 'title')}</Txt>
           {getLocalized(c, 'subtitle') ? <Txt color={C.onSurfaceVariant}>{getLocalized(c, 'subtitle')}</Txt> : null}

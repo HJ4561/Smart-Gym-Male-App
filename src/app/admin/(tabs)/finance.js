@@ -13,6 +13,7 @@ import { Screen, Card, Txt, Label, Row, Button, Badge, Chips, Select, SearchBar,
 import { Bars, ShareBars } from '../../../ui/charts';
 import DateField from '../../../ui/DateField';
 import { toast, toastError } from '../../../ui/feedback';
+import { BRAND } from '../../../variant';
 
 const RANGES = [['1d', tl('Today')], ['7d', tl('7 days')], ['30d', tl('30 days')], ['90d', tl('90 days')], ['ytd', tl('Year to date')]];
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -20,7 +21,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 async function printReceipt(t) {
   const row = (k, v) => `<tr><td>${esc(k)}</td><td style="text-align:right">${esc(v)}</td></tr>`;
   const html = `<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:sans-serif;margin:32px;color:#111}h1{font-size:20px;margin:0 0 4px}table{width:100%;border-collapse:collapse;margin-top:16px}td{padding:6px 0;border-bottom:1px solid #eee;font-size:13px}.total td{font-weight:700;border-bottom:0;font-size:15px}.muted{color:#666;font-size:12px}</style></head>
-  <body><h1>Smart Gym — Receipt</h1><div class="muted">${esc(t.invoice?.number || t.transaction_id)} · ${esc(formatDateTime(t.settled_at || t.created_at))}</div>
+  <body><h1>${BRAND} — Receipt</h1><div class="muted">${esc(t.invoice?.number || t.transaction_id)} · ${esc(formatDateTime(t.settled_at || t.created_at))}</div>
   <table>${row('Member', `${t.member} (${t.member_email})`)}${row('Item', t.description)}${row('Type', t.type)}${row('Paid with', t.method)}
   ${t.tax_amount ? row('Subtotal', formatSAR(t.subtotal)) + row('VAT', formatSAR(t.tax_amount)) : ''}
   <tr class="total"><td>Total</td><td style="text-align:right">${esc(formatSAR(t.amount))}</td></tr></table>

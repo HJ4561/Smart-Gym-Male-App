@@ -8,10 +8,10 @@ import { attendanceService } from '../../services/attendanceService';
 import { downloadAndShare } from '../../lib/files';
 import { formatTime } from '../../utils/format';
 import { getLocalized, tl } from '../../i18n';
-import { Screen, Card, Txt, Label, Row, Button, Badge, Section, Empty, Loading, Icon, Stat, StatGrid, Progress, C, S } from '../../ui';
+import { Screen, Card, Txt, Label, Row, Button, Badge, Section, Empty, Loading, Icon, Stat, StatGrid, Progress, C, S, brand } from '../../ui';
 import { toast, toastError } from '../../ui/feedback';
 
-const LEVEL = ['#201f20', 'rgba(229,25,55,0.25)', 'rgba(229,25,55,0.5)', 'rgba(229,25,55,0.75)', '#e51937'];
+const LEVEL = [C.surfaceContainer, brand(0.25), brand(0.5), brand(0.75), C.primaryContainer];
 
 function Heatmap() {
   const [year, setYear] = useState(new Date().getFullYear());

@@ -25,7 +25,7 @@ function NutritionistCard({ n, featured, assigned, onOpen }) {
       <Txt color={C.onSurfaceVariant} numberOfLines={3}>{getLocalized(n, 'bio') || tl('Sports nutrition specialist')}</Txt>
       {Array.isArray(getLocalized(n, 'specialties')) && getLocalized(n, 'specialties').length ? <Row wrap gap={4}>{getLocalized(n, 'specialties').slice(0, 3).map((s) => <Badge key={s} label={s} tone="neutral" />)}</Row> : null}
       <Row style={{ justifyContent: 'space-between' }}>
-        <Row gap={4}><Icon name="star" size={15} color="#fbbf24" /><Txt v="labelMd">{Number(n.rating) > 0 ? Number(n.rating).toFixed(1) : tl('New')} ({n.total_reviews || 0})</Txt></Row>
+        <Row gap={4}><Icon name="star" size={15} color={C.star} /><Txt v="labelMd">{Number(n.rating) > 0 ? Number(n.rating).toFixed(1) : tl('New')} ({n.total_reviews || 0})</Txt></Row>
         <Txt v="titleMd" color={C.primary}>{formatSAR(n.hourly_rate)} <Txt color={C.onSurfaceVariant} style={{ fontSize: 11 }}>/ {tl('consultation')}</Txt></Txt>
       </Row>
     </Card>
@@ -61,7 +61,7 @@ export default function Nutritionists() {
   return (
     <Screen onRefresh={() => { pull(); refetchSummary(); }} refreshing={refreshing}>
       <Label color={C.primary}>{tl('Clinical Sports Nutrition')}</Label>
-      <Txt v="headlineLg" upper>{tl('Nutrition &')} <Txt v="headlineLg" upper color={C.primaryContainer}>{tl('Macro Sync')}</Txt></Txt>
+      <Txt v="headlineLg" upper>{tl('Nutrition &')} <Txt v="headlineLg" upper color={C.brandText}>{tl('Macro Sync')}</Txt></Txt>
       <Txt color={C.onSurfaceVariant} style={{ marginBottom: S.md }}>{tl('Track macros, log meals, and consult certified sports dietitians.')}</Txt>
 
       <Card style={{ gap: S.sm, marginBottom: S.md }}>

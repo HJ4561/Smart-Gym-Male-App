@@ -12,6 +12,8 @@ import { useFonts } from 'expo-font';
 import { BebasNeue_400Regular } from '@expo-google-fonts/bebas-neue';
 import { Montserrat_400Regular, Montserrat_400Regular_Italic, Montserrat_700Bold, Montserrat_800ExtraBold } from '@expo-google-fonts/montserrat';
 import { Tajawal_400Regular, Tajawal_700Bold, Tajawal_800ExtraBold } from '@expo-google-fonts/tajawal';
+import { Tinos_400Regular, Tinos_400Regular_Italic, Tinos_700Bold } from '@expo-google-fonts/tinos';
+import { FEMALE } from '../variant';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider, useAuth } from '../context/auth';
 import { FeedbackHost } from '../ui/feedback';
@@ -29,7 +31,7 @@ export function ErrorBoundary({ error, retry }) {
       <Text style={{ color: C.onSurfaceVariant, textAlign: 'center' }}>{tl('An unexpected error occurred.')}</Text>
       {__DEV__ ? <Text style={{ color: C.error, fontSize: 12 }}>{String(error?.message || error)}</Text> : null}
       <Pressable onPress={retry} style={{ backgroundColor: C.primaryContainer, paddingHorizontal: 22, paddingVertical: 12, borderRadius: 8 }}>
-        <Text style={{ color: '#fff', fontWeight: '700' }}>{tl('Try again')}</Text>
+        <Text style={{ color: C.onPrimaryContainer, fontWeight: '700' }}>{tl('Try again')}</Text>
       </Pressable>
     </View>
   );
@@ -76,12 +78,13 @@ export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
     BebasNeue_400Regular, Montserrat_400Regular, Montserrat_400Regular_Italic, Montserrat_700Bold, Montserrat_800ExtraBold,
     Tajawal_400Regular, Tajawal_700Bold, Tajawal_800ExtraBold,
+    Tinos_400Regular, Tinos_400Regular_Italic, Tinos_700Bold,
   });
   if (!fontsLoaded && !fontError) return <View style={{ flex: 1, backgroundColor: C.surface }} />;
   return (
     <SafeAreaProvider>
       <AuthProvider>
-        <StatusBar style="light" />
+        <StatusBar style={FEMALE ? 'dark' : 'light'} />
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.surface }, animation: 'fade' }} />
         <Guard />
         <UpdateBanner />

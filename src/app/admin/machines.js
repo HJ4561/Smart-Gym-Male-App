@@ -14,6 +14,7 @@ import { machineQrLink } from '../../utils/machineQr';
 import { tl } from '../../i18n';
 import { Screen, Card, Txt, Row, Button, Badge, Chips, Select, SearchBar, Sheet, Field, Toggle, Empty, Loading, Stat, StatGrid, Label, Notice, C, S } from '../../ui';
 import { toast, confirm } from '../../ui/feedback';
+import { BRAND } from '../../variant';
 
 const NEW = { name: '', name_ar: '', category: 'strength', primary_muscle: 'full_body', equipment_type: '', machine_id: '', description: '', description_ar: '', setup_instructions: '', setup_instructions_ar: '', technique_cues: [], video_url: '', image_url: '', default_rest_seconds: 90, recommended_weight_kg: '', target_intensity: '', cadence: '', is_compound: false, is_active: true };
 const withCurrent = (choices = [], value) => (!value || choices.some((c) => c.value === value) ? choices : [{ value, label: tl('{0} (old — choose a new one)', { 0: value }) }, ...choices]);
@@ -23,7 +24,7 @@ function QrLabel({ machine, onClose, onRegenerate }) {
   const ref = useRef(null);
   const link = machineQrLink(machine.qr_tag_id);
   const html = (png) => `<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:sans-serif;text-align:center;margin:24px}img{width:70mm;height:70mm}h1{font-size:20px;margin:12px 0 4px}p{margin:2px 0;color:#444;font-size:12px}</style></head>
-    <body><img src="data:image/png;base64,${png}"/><h1>${esc(machine.name)}</h1><p>Scan with your phone or the Smart Gym app</p><p><b>${esc(machine.qr_tag_id)}</b></p></body></html>`;
+    <body><img src="data:image/png;base64,${png}"/><h1>${esc(machine.name)}</h1><p>Scan with your phone or the ${BRAND} app</p><p><b>${esc(machine.qr_tag_id)}</b></p></body></html>`;
   const withPng = (fn) => ref.current?.toDataURL((png) => fn(png.replace(/(\r\n|\n|\r)/gm, '')));
   const print = () => withPng((png) => Print.printAsync({ html: html(png) }).catch(() => {}));
   const share = () => withPng(async (png) => {

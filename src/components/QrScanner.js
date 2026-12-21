@@ -52,7 +52,7 @@ export default function QrScanner({ open, title = tl('Scan QR code'), manualLabe
           <Txt v="headlineMd" upper style={{ flex: 1, marginStart: 8 }}>{title}</Txt>
           <IconBtn icon="close" color="#fff" size={28} onPress={onClose} label={tl('Close')} />
         </Row>
-        <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: S.md, paddingBottom: insets.bottom + S.md, backgroundColor: 'rgba(14,14,15,0.92)' }}>
+        <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: S.md, paddingBottom: insets.bottom + S.md, backgroundColor: C.panelOverlay }}>
           <Field label={manualLabel} value={manual} onChangeText={setManual} autoCapitalize="none" autoCorrect={false}
             onSubmitEditing={() => manual.trim() && onResult(manual.trim())}
             right={<Button title={tl('Go')} small onPress={() => manual.trim() && onResult(manual.trim())} style={{ marginEnd: 6 }} />} />
