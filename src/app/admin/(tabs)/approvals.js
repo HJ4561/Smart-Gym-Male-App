@@ -45,6 +45,9 @@ function Review({ id, onClose, onDone }) {
   const fields = Array.from(new Set([...Object.keys(r.kind === 'update' ? r.payload : {}), ...Object.keys(r.current || {})]));
   const act = async (approve) => {
     if (approve && note.trim() && !(await confirm({ title: tl('Approve'), message: tl('You wrote a note. Approve anyway? To refuse this request with your note, press Reject instead.') }))) return;
+    if (!(await confirm(approve
+      ? { title: tl('Approve'), confirmText: tl('Approve'), message: tl('Approve “{0}”? It goes live straight away.', { 0: r.title || '' }) }
+      : { title: tl('Reject'), confirmText: tl('Reject'), destructive: true, message: tl('Reject “{0}”? They’ll be told why.', { 0: r.title || '' }) }))) return;
     setBusy(true); setErrors({});
     try {
       if (approve) {

@@ -9,7 +9,7 @@ import { clockService } from '../services/ownerService';
 import { tl } from '../i18n';
 import { formatDateTime } from '../utils/format';
 import { errorMessage } from '../utils/apiError';
-import { toast } from '../ui/feedback';
+import { toast, confirm } from '../ui/feedback';
 import { Card, Txt, Row, Button, Badge, Icon, C, S } from '../ui';
 
 const hm = (m) => (m >= 60 ? tl('{0} h {1} min', { 0: Math.floor(m / 60), 1: m % 60 }) : tl('{0} min', { 0: m || 0 }));
@@ -32,6 +32,7 @@ export default function ClockCard({ style }) {
 
   const press = async () => {
     const action = s?.on_shift ? 'out' : 'in';
+    if (action === 'out' && !(await confirm({ title: tl('Clock out'), confirmText: tl('Clock out'), message: tl('Clock out and end your shift?') }))) return;
     setBusy(true); setErr('');
     try {
       const where = s?.location_required ? await currentPosition() : {};

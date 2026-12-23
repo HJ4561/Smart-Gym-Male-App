@@ -9,7 +9,7 @@ import { downloadAndShare } from '../../lib/files';
 import { formatTime } from '../../utils/format';
 import { getLocalized, tl } from '../../i18n';
 import { Screen, Card, Txt, Label, Row, Button, Badge, Section, Empty, Loading, Icon, Stat, StatGrid, Progress, C, S, brand } from '../../ui';
-import { toast, toastError } from '../../ui/feedback';
+import { toast, toastError, confirm } from '../../ui/feedback';
 
 const LEVEL = [C.surfaceContainer, brand(0.25), brand(0.5), brand(0.75), C.primaryContainer];
 
@@ -111,6 +111,7 @@ export default function Attendance() {
   const open = useMemo(() => (Array.isArray(checkIns) ? checkIns : checkIns?.results || []).find((c) => !c.check_out_time), [checkIns]);
 
   const checkOut = async () => {
+    if (!(await confirm({ title: tl('Check out'), confirmText: tl('Check out'), message: tl('Check out of the gym now?') }))) return;
     setBusy(true);
     try { const r = await attendanceService.checkOut(open.id); toast.success(tl('Checked out — {0} min session', { 0: r.duration_minutes ?? 0 })); refetchCheckIns(); refetchSummary(); setKey((k) => k + 1); } catch (e) { toastError(e, tl('Check-out failed')); } finally { setBusy(false); }
   };

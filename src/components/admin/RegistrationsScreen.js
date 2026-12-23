@@ -58,7 +58,9 @@ export default function RegistrationsScreen() {
   useEffect(() => { const id = setInterval(() => load(true), 20000); return () => clearInterval(id); }, [status, q, from, to]); // eslint-disable-line react-hooks/exhaustive-deps
   const paidCount = useMemo(() => stats?.paid || 0, [stats]);
 
-  const approve = async (id) => {
+  const approve = async (id, name) => {
+    if (!(await confirm({ title: tl('Approve signup'), confirmText: tl('Approve'),
+      message: tl('Approve {0}? Their membership starts and they get an email with their sign-in details.', { 0: name || '' }) }))) return;
     setBusyId(id);
     try { const res = await adminService.approveRegistration(id); toast.success(tl('Approved. Pass: {0}', { 0: res.membership?.pass_id || tl('created') })); await load(); } catch (e) { toast.error(errorMessage(e, tl('Approval failed'))); } finally { setBusyId(null); }
   };
@@ -131,7 +133,7 @@ export default function RegistrationsScreen() {
                 {r.membership ? <Txt color={C.onSurfaceVariant} style={{ fontSize: 12 }}>{r.membership.time_remaining?.expired ? tl('Expired {0}', { 0: formatDate(r.membership.expiry_date) }) : tl('{0} left', { 0: formatRemaining(r.membership.time_remaining) })}</Txt> : null}
                 {actionable ? (
                   <Row>
-                    <Button small variant="success" icon="check" title={tl('Approve')} disabled={busyId === r.id || !canApprove} loading={busyId === r.id} onPress={() => approve(r.id)} />
+                    <Button small variant="success" icon="check" title={tl('Approve')} disabled={busyId === r.id || !canApprove} loading={busyId === r.id} onPress={() => approve(r.id, r.full_name)} />
                     <Button small variant="danger" title={tl('Reject')} disabled={busyId === r.id} onPress={() => setRejecting(r)} />
                     {!canApprove ? <Txt color={C.onSurfaceVariant} style={{ fontSize: 11, flex: 1 }}>{tl('Approval needs a paid Moyasar payment')}</Txt> : null}
                   </Row>

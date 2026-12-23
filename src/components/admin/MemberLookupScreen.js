@@ -10,7 +10,7 @@ import { formatDate, formatRemaining } from '../../utils/format';
 import { errorMessage } from '../../utils/apiError';
 import { tl } from '../../i18n';
 import { Screen, Card, Txt, Row, Button, Badge, Field, Check, InfoRow, Notice, ErrorBox, Label, Icon, C, S } from '../../ui';
-import { toast } from '../../ui/feedback';
+import { toast, confirm } from '../../ui/feedback';
 
 const PASS_PREFIX = 'SGPASS:';
 const dur = (s) => `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -56,6 +56,7 @@ export default function MemberLookupScreen() {
     } catch (e) { toast.error(errorMessage(e, tl('Check-in failed'))); } finally { setBusy(false); }
   };
   const end = async () => {
+    if (!(await confirm({ title: tl('End session'), confirmText: tl('End session'), message: tl('Check {0} out now?', { 0: result.member?.full_name || '' }) }))) return;
     setBusy(true);
     try { const ci = await adminService.checkOut(result.active_check_in.id); toast.success(tl('Session ended — {0} min', { 0: ci.duration_minutes })); setResult({ ...result, active_check_in: null }); } catch (e) { toast.error(errorMessage(e, tl('Check-out failed'))); } finally { setBusy(false); }
   };

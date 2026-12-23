@@ -9,7 +9,7 @@ import { appPath } from '../utils/links';
 import { timeAgo } from '../utils/format';
 import { tl } from '../i18n';
 import { Screen, Card, Txt, Row, Button, Badge, Chips, SearchBar, Empty, Loading, Icon, IconBtn, Stat, StatGrid, C, S, TONES } from '../ui';
-import { toast } from '../ui/feedback';
+import { toast, confirm } from '../ui/feedback';
 
 const TONE = { workout: 'brand', course: 'brand', recovery: 'info', payment: 'good', achievement: 'warn', nutrition: 'warn', trainer: 'info', shop: 'brand', attendance: 'brand', system: 'neutral' };
 const MEMBER_TABS = ['workout', 'course', 'recovery', 'payment', 'achievement', 'nutrition', 'system'];
@@ -29,7 +29,9 @@ export default function NotificationsScreen({ base = '/member', categories }) {
 
   const markAll = async () => { try { await notificationsService.markAllRead(); toast.success(tl('All marked as read')); refresh(); } catch { toast.error(tl('Failed to mark all as read')); } };
   const read = async (n) => { if (n.is_read) return; try { await notificationsService.markRead(n.id); refresh(); } catch { toast.error(tl('Failed to update')); } };
-  const remove = async (id) => { try { await notificationsService.remove(id); toast.success(tl('Notification removed')); refresh(); } catch { toast.error(tl('Failed to remove')); } };
+  const remove = async (id) => {
+    if (!(await confirm({ title: tl('Remove notification'), confirmText: tl('Remove'), destructive: true, message: tl('Remove this notification?') }))) return;
+    try { await notificationsService.remove(id); toast.success(tl('Notification removed')); refresh(); } catch { toast.error(tl('Failed to remove')); } };
   const open = (n) => {
     read(n);
     let p = n.action_path;

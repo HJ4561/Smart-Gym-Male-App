@@ -3116,5 +3116,21 @@
   "Based on the trend of recent months. Once there are two full years of history, it also follows the seasons (the same months last year).": "مبني على اتجاه الأشهر الأخيرة. وعند توفر سجل لعامين كاملين، يتبع أيضًا المواسم (الأشهر نفسها من العام الماضي).",
   "vs the same days last month": "مقارنة بالأيام نفسها من الشهر الماضي",
   "All branches": "كل الفروع",
-  "Branches side by side": "الفروع جنبًا إلى جنب"
+  "Branches side by side": "الفروع جنبًا إلى جنب",
+  "Cancel booking": "إلغاء الحجز",
+  "Yes, cancel": "نعم، ألغِ",
+  "Cancel your place in {0}? Someone on the waitlist may take it.": "إلغاء مكانك في {0}؟ قد يأخذه شخص من قائمة الانتظار.",
+  "Finish": "إنهاء",
+  "Finish and save this workout? You can’t add more sets to it after.": "إنهاء هذا التمرين وحفظه؟ لن تتمكن من إضافة مجموعات بعده.",
+  "Check out of the gym now?": "تسجيل الخروج من النادي الآن؟",
+  "Remove notification": "حذف الإشعار",
+  "Remove this notification?": "حذف هذا الإشعار؟",
+  "End session": "إنهاء الجلسة",
+  "Check {0} out now?": "تسجيل خروج {0} الآن؟",
+  "Approve signup": "الموافقة على التسجيل",
+  "Approve {0}? Their membership starts and they get an email with their sign-in details.": "الموافقة على {0}؟ تبدأ عضويته ويصله بريد ببيانات الدخول.",
+  "Approve “{0}”? It goes live straight away.": "الموافقة على «{0}»؟ سيُنشر فورًا.",
+  "Reject “{0}”? They’ll be told why.": "رفض «{0}»؟ سيُبلَّغون بالسبب.",
+  "Clock out and end your shift?": "تسجيل الانصراف وإنهاء نوبتك؟",
+  "Do you want to sign out?": "هل تريد تسجيل الخروج؟"
 }

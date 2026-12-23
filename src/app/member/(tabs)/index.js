@@ -17,7 +17,7 @@ import { formatDate, formatNumber, formatDateTime } from '../../../utils/format'
 import { getLocalized, tl } from '../../../i18n';
 import { LOCKER_CREDIT_ENABLED } from '../../../config/features';
 import { Screen, Card, Txt, Label, Row, Stat, StatGrid, Button, Field, Badge, Progress, Icon, Section, Empty, LinkText, C, S, R } from '../../../ui';
-import { toast, toastError } from '../../../ui/feedback';
+import { toast, toastError, confirm } from '../../../ui/feedback';
 
 function Membership({ m }) {
   if (!m) return <Card style={{ marginBottom: S.md }}><Row><Icon name="card-membership" /><Txt color={C.onSurfaceVariant}>{tl('No active membership.')}</Txt></Row></Card>;
@@ -82,6 +82,7 @@ function Workout({ workout, onStart, starting, onChanged, router }) {
   const exercises = workout?.exercises || [];
   const [finishing, setFinishing] = useState(false);
   const finish = async () => {
+    if (!(await confirm({ title: tl('Finish workout'), confirmText: tl('Finish'), message: tl('Finish and save this workout? You can’t add more sets to it after.') }))) return;
     setFinishing(true);
     try {
       const done = await workoutsService.complete(workout.id);

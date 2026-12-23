@@ -102,6 +102,8 @@ export default function MemberClasses() {
   const dayOptions = useMemo(() => days.map((d, i) => ({ value: i, label: `${tl(d).slice(0, 3)}${i === TODAY ? tl(' · today') : ''}`, count: classes.filter((c) => c.day_of_week === i && fits(c)).length })), [days, classes, found]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const act = async (c) => {
+    if (c.my_status && !(await confirm({ title: tl('Cancel booking'), confirmText: tl('Yes, cancel'), destructive: true,
+      message: tl('Cancel your place in {0}? Someone on the waitlist may take it.', { 0: getLocalized(c, 'name') }) }))) return;
     setBusy(c.id);
     try { const res = c.my_status ? await classesService.cancel(c.id) : await classesService.book(c.id); toast.success(res.detail); refetch(); } catch (err) { toastError(err, tl('Something went wrong')); } finally { setBusy(null); }
   };
