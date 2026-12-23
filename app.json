@@ -104,6 +104,14 @@
           "color": "#e51937",
           "defaultChannel": "default"
         }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Smart Gym checks that you are at the gym when you clock in or out.",
+          "isAndroidBackgroundLocationEnabled": false,
+          "isIosBackgroundLocationEnabled": false
+        }
       ]
     ],
     "scheme": "smartgym",

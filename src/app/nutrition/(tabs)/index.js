@@ -6,6 +6,7 @@ import { nutritionistService as api } from '../../../services/nutritionistServic
 import { formatDay } from '../../../utils/format';
 import { tl } from '../../../i18n';
 import { Screen, Card, Txt, Row, Section, Loading, Stat, StatGrid, Notice, LinkText, Icon, C, S } from '../../../ui';
+import ClockCard from '../../../components/ClockCard';
 
 export default function NutritionHome() {
   const router = useRouter();
@@ -15,6 +16,7 @@ export default function NutritionHome() {
   const list = Array.isArray(toReview) ? toReview : toReview?.results || [];
   return (
     <Screen onRefresh={() => { pull(); refetch(); }} refreshing={refreshing}>
+      <ClockCard style={{ marginBottom: S.md }} />
       <Txt color={C.onSurfaceVariant} style={{ marginBottom: S.sm }}>{tl('New plans to set up, your clients and their progress. Plans you set go straight to the member.')}</Txt>
       {loading && !data ? <Loading /> : (
         <StatGrid>

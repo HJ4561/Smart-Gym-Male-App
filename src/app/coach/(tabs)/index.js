@@ -9,6 +9,7 @@ import { tl } from '../../../i18n';
 import { Screen, Card, Txt, Row, Button, Badge, Section, Loading, Stat, StatGrid, Notice, LinkText, Empty, C, S } from '../../../ui';
 
 import { SESSION } from '../../../utils/sessionStatus';
+import ClockCard from '../../../components/ClockCard';
 
 export default function CoachDashboard() {
   const router = useRouter();
@@ -20,6 +21,7 @@ export default function CoachDashboard() {
   const e = data.earnings?.last_30_days || {};
   return (
     <Screen onRefresh={pull} refreshing={refreshing}>
+      <ClockCard style={{ marginBottom: S.md }} />
       <Txt color={C.onSurfaceVariant} style={{ marginBottom: S.sm }}>{p.is_accepting_clients ? tl('You’re taking new clients.') : tl('You’re not taking new 1-on-1 clients right now — change it on My hours.')}</Txt>
       <Button small icon="add" title={tl('+ New course')} onPress={() => router.push('/coach/courses?new=1')} style={{ alignSelf: 'flex-start', marginBottom: S.sm }} />
       {!p.photo_url || !p.bio ? <Card onPress={() => router.push('/coach/profile')} accent="warn" style={{ marginBottom: S.sm }}><Txt color={C.warning}>{tl('Members see your photo and bio when they choose a coach. Finish your profile →')}</Txt></Card> : null}

@@ -5,6 +5,7 @@
 //   receptionist     → /desk       (only the modules an admin ticked)
 //   shop_manager     → /shop
 //   nutritionist     → /nutrition
+//   owner            → /owner      (both gyms' numbers, read-only)
 //   member           → /dashboard
 
 export const STAFF_ROLES = ['admin', 'manager'];      // admin console
@@ -16,6 +17,7 @@ export const isCoach = (user) => COACH_ROLES.includes(user?.role);
 export const isDesk = (user) => user?.role === 'receptionist';
 export const isShop = (user) => user?.role === 'shop_manager';
 export const isNutritionist = (user) => user?.role === 'nutritionist';
+export const isOwner = (user) => user?.role === 'owner';
 /** Anyone who works at the gym (has a portal other than the member pages). */
 export const isTeam = (user) => isStaff(user) || isCoach(user) || TEAM_ROLES.includes(user?.role);
 
@@ -27,6 +29,7 @@ const HOME = { receptionist: '/desk', shop_manager: '/shop', nutritionist: '/nut
 /** /admin, /coach, /desk, /shop, /nutrition or /dashboard — or the forced password change first. */
 export function homeFor(user) {
   if (user?.must_change_password) return '/change-password';
+  if (isOwner(user)) return '/owner';
   if (isStaff(user)) return '/admin';
   if (isCoach(user)) return '/coach';
   if (HOME[user?.role]) return HOME[user.role];

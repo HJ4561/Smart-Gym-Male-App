@@ -6,6 +6,7 @@ import { adminService } from '../../../services/adminService';
 import { formatSAR } from '../../../utils/money';
 import { tl } from '../../../i18n';
 import { Screen, Card, Txt, Loading, Stat, StatGrid, Icon, C, S } from '../../../ui';
+import ClockCard from '../../../components/ClockCard';
 
 export default function ShopHome() {
   const router = useRouter();
@@ -21,6 +22,7 @@ export default function ShopHome() {
   ];
   return (
     <Screen onRefresh={pull} refreshing={refreshing}>
+      <ClockCard style={{ marginBottom: S.md }} />
       <Txt color={C.onSurfaceVariant} style={{ marginBottom: S.md }}>{tl('Prepare and hand over orders, keep stock right, and add products. New products and price changes go live once an admin approves them.')}</Txt>
       {loading && !data ? <Loading /> : <StatGrid>{tiles.map(([label, value, icon, tone, to]) => <Stat key={label} label={label} value={value ?? 0} icon={icon} tone={tone} onPress={() => router.push(to)} />)}</StatGrid>}
       <View style={{ gap: S.sm }}>

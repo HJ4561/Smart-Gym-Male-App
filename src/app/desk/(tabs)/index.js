@@ -7,6 +7,7 @@ import { adminService } from '../../../services/adminService';
 import { useAuth } from '../../../context/auth';
 import { tl } from '../../../i18n';
 import { Screen, Card, Txt, Row, Button, Field, Empty, Loading, Stat, StatGrid, Icon, C, S } from '../../../ui';
+import ClockCard from '../../../components/ClockCard';
 
 const PAGES = [
   ['gate', '/desk/gate', tl('Entrance'), 'qr_code_scanner'], ['registrations', '/desk/registrations', tl('Website signups'), 'how_to_reg'],
@@ -28,9 +29,10 @@ export default function DeskHome() {
     ['classes', tl('Classes today'), data?.classes_today, 'event'],
   ].filter(([m]) => mine.has(m));
   const path = { gate: '/desk/gate', registrations: '/desk/registrations', walk_in: '/desk/walk-in', inbox: '/desk/inbox', classes: '/desk/classes' };
-  if (!pages.length) return <Screen><Empty icon="lock" title={tl('Front Desk')} text={tl('You don’t have any front-desk modules yet. Ask an admin to give you access in Team → your name.')} /></Screen>;
+  if (!pages.length) return <Screen><ClockCard style={{ marginBottom: S.md }} /><Empty icon="lock" title={tl('Front Desk')} text={tl('You don’t have any front-desk modules yet. Ask an admin to give you access in Team → your name.')} /></Screen>;
   return (
     <Screen onRefresh={pull} refreshing={refreshing}>
+      <ClockCard style={{ marginBottom: S.md }} />
       <Txt color={C.onSurfaceVariant} style={{ marginBottom: S.md }}>{tl('Scan passes, check first-time visitors, approve signups and add walk-ins.')}</Txt>
       {mine.has('gate') ? (
         <Card style={{ marginBottom: S.md, gap: 6 }}>

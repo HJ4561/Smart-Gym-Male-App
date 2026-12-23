@@ -13,6 +13,7 @@ import { Screen, Card, Txt, Row, Button, Badge, Chips, Select, SearchBar, Sheet,
 import DateField from '../../ui/DateField';
 import { PhoneField } from '../../components/admin/FormKit';
 import { toast, confirm } from '../../ui/feedback';
+import ClockLocationCard from '../../components/admin/ClockLocationCard';
 
 const ROLES = [['admin', tl('Admin')], ['manager', tl('Manager')], ['trainer', tl('Trainer')], ['nutritionist', tl('Nutritionist')], ['receptionist', tl('Receptionist')], ['shop_manager', tl('Shop manager')]];
 const DEPARTMENTS = [['executive', tl('Executive')], ['operations', tl('Operations')], ['coaching', tl('Coaching')], ['clinical', tl('Clinical')], ['front_desk', tl('Front desk')], ['retail', tl('Shop')], ['facility', tl('Facility')]];
@@ -126,6 +127,7 @@ export default function AdminStaff() {
   return (
     <Screen onRefresh={() => { pull(); refetchStats(); }} refreshing={refreshing}>
       <Txt color={C.onSurfaceVariant} style={{ marginBottom: S.sm }}>{tl('Your team, their shifts, and who can sign in to this admin portal.')}</Txt>
+      <ClockLocationCard />
       <Button small icon="person-add" title={tl('+ Add staff')} onPress={() => setEditing(NEW)} style={{ alignSelf: 'flex-start', marginBottom: S.sm }} />
       <StatGrid>
         <Stat label={tl('Team')} value={stats?.total ?? '—'} />

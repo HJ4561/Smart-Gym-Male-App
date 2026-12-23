@@ -19,7 +19,7 @@ import { AuthProvider, useAuth } from '../context/auth';
 import { FeedbackHost } from '../ui/feedback';
 import UpdateBanner from '../components/UpdateBanner';
 import { C } from '../ui/theme';
-import { homeFor, isStaff, isCoach, isDesk, isShop, isNutritionist } from '../utils/roleHome';
+import { homeFor, isStaff, isCoach, isDesk, isShop, isNutritionist, isOwner } from '../utils/roleHome';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -44,6 +44,7 @@ const PORTAL_OK = {
   desk: isDesk,
   shop: isShop,
   nutrition: isNutritionist,
+  owner: isOwner,
 };
 const PUBLIC = new Set(['login', 'forgot-password']);
 

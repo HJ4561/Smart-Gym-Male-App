@@ -11,6 +11,7 @@ import { tl } from '../../../i18n';
 import { Screen, Card, Txt, Label, Row, Button, Badge, Chips, Section, Empty, Loading, Stat, StatGrid, Progress, LinkText, C, S } from '../../../ui';
 import { Bars, ShareBars } from '../../../ui/charts';
 import { toast, toastError } from '../../../ui/feedback';
+import ClockCard from '../../../components/ClockCard';
 
 const RANGES = [{ value: '7d', label: tl('7D') }, { value: '30d', label: tl('30D') }, { value: '90d', label: tl('90D') }, { value: 'ytd', label: tl('YTD') }];
 
@@ -37,6 +38,7 @@ export default function AdminDashboard() {
 
   return (
     <Screen onRefresh={refresh} refreshing={refreshing}>
+      <ClockCard style={{ marginBottom: S.md }} />
       <Txt color={C.onSurfaceVariant} style={{ marginBottom: S.sm }}>{tl('Live operations, revenue, and member activity.')}</Txt>
       <Chips value={range} onChange={setRange} options={RANGES} />
       <Row style={{ marginBottom: S.md }}>
