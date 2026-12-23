@@ -8,7 +8,17 @@
     "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.smartgym.male"
+      "bundleIdentifier": "com.smartgym.male",
+      "buildNumber": "1",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "associatedDomains": [
+        "applinks:gym-member-and-admin.vercel.app"
+      ],
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.smartgym.male",
@@ -75,14 +85,16 @@
         {
           "cameraPermission": "Smart Gym uses the camera to scan machine QR codes and member passes.",
           "recordAudioAndroid": false,
-          "barcodeScannerEnabled": true
+          "barcodeScannerEnabled": true,
+          "microphonePermission": false
         }
       ],
       [
         "expo-image-picker",
         {
           "photosPermission": "Smart Gym uses your photos for your profile picture and uploads.",
-          "cameraPermission": "Smart Gym uses the camera to take photos."
+          "cameraPermission": "Smart Gym uses the camera to take photos.",
+          "microphonePermission": false
         }
       ],
       [

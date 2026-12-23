@@ -89,3 +89,20 @@ Preview locally (PowerShell): `$env:APP_VARIANT='female'; npx expo start`
 4. Reset-password links open the app once the female website serves `/.well-known/assetlinks.json`
    with the female app's SHA-256 fingerprint (`npx eas-cli credentials -p android`, female profile).
 5. Push: Firebase Android app `com.smartgym.female` → save its file as `google-services.female.json`.
+
+## iPhone (iOS)
+
+Both apps build for iPhone from the same code (`com.smartgym.male`, `com.smartgym.female`); no Mac is
+needed — EAS builds in the cloud. You need an **Apple Developer Program** membership ($99/year).
+
+Easiest way to get it on iPhones — **TestFlight**:
+```powershell
+npx.cmd eas-cli build -p ios --profile production          # male;   female: --profile female-production
+npx.cmd eas-cli submit -p ios --latest                     # uploads to App Store Connect → TestFlight
+```
+EAS asks for your Apple ID once and creates the certificates, the push key and the App Store Connect
+app itself. Testers install the free TestFlight app and accept the invite. (The `preview` profiles also
+work on iPhone, but only on phones registered first with `npx.cmd eas-cli device:create`.)
+
+Password-reset links open the iPhone app once each website serves `/.well-known/apple-app-site-association`
+with your Apple **Team ID** (shown on developer.apple.com → Membership) — send it and it's added.

@@ -15,13 +15,13 @@ const FEMALE_SITE = 'https://smart-gym-female.vercel.app';
 
 function female(config) {
   const A = './assets/female';
+  const host = new URL(FEMALE_SITE).host;
   const plugins = (config.plugins || []).map((p) => {
     const [name, opts] = Array.isArray(p) ? p : [p, undefined];
     if (name === 'expo-splash-screen') return [name, { ...opts, image: `${A}/splash-icon.png`, backgroundColor: '#f8f2e4' }];
     if (name === 'expo-notifications') return [name, { ...opts, icon: `${A}/android-icon-monochrome.png`, color: '#d4a72c' }];
     return p;
   });
-  const host = new URL(FEMALE_SITE).host;
   const out = {
     ...config,
     name: 'SMARTGYM Women',
@@ -31,7 +31,7 @@ function female(config) {
     userInterfaceStyle: 'light',
     backgroundColor: '#f8f2e4',
     description: 'SMARTGYM (women-only gym): member, admin, coach, front desk, shop and nutrition portals.',
-    ios: { ...config.ios, bundleIdentifier: 'com.smartgym.female' },
+    ios: { ...config.ios, bundleIdentifier: 'com.smartgym.female', associatedDomains: [`applinks:${host}`] },
     android: {
       ...config.android,
       package: 'com.smartgym.female',

@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { Platform, Pressable, TextInput, View } from 'react-native';
 import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { C, R, S } from './theme';
-import { Txt, Label, Icon, IconBtn } from './index';
+import { Txt, Label, Icon, IconBtn, Button } from './index';
+import { FEMALE } from '../variant';
 import { tl, isAr } from '../i18n';
 import { formatDate } from '../utils/membershipTime';
 
@@ -73,9 +74,14 @@ export default function DateField({ label, value, onChange, mode = 'date', error
       </Pressable>
       {error ? <Txt color={C.error} style={{ fontSize: 12 }}>{error}</Txt> : null}
       {iosOpen ? (
-        <DateTimePicker value={toDate(value, mode)} mode={mode === 'datetime' ? 'datetime' : mode} display="spinner" themeVariant="dark"
-          minimumDate={minimumDate} maximumDate={maximumDate}
-          onChange={(e, d) => { if (d) onChange(fromDate(d, mode)); if (e.type !== 'set') setIosOpen(false); }} />
+        // iPhone: the spinner sits under the field and changes the value as it turns; Done closes it.
+        <View style={{ backgroundColor: C.surfaceLow, borderRadius: R.lg, borderWidth: 1, borderColor: C.surfaceHigh, paddingBottom: 8 }}>
+          <DateTimePicker value={toDate(value, mode)} mode={mode === 'datetime' ? 'datetime' : mode} display="spinner"
+            themeVariant={FEMALE ? 'light' : 'dark'} textColor={C.onSurface}
+            minimumDate={minimumDate} maximumDate={maximumDate}
+            onChange={(e, d) => { if (d) onChange(fromDate(d, mode)); }} />
+          <Button small title={tl('Done')} onPress={() => { if (!value) onChange(fromDate(toDate(value, mode), mode)); setIosOpen(false); }} style={{ alignSelf: 'flex-end', marginEnd: 8 }} />
+        </View>
       ) : null}
     </View>
   );

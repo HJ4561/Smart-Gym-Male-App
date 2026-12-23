@@ -140,6 +140,7 @@ export function Screen({ children, scroll = true, onRefresh, refreshing = false,
     <View style={[{ flex: 1, backgroundColor: C.surface }, style]}>
       <ScrollView
         keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
         contentContainerStyle={[padded && { padding: S.md }, { paddingBottom: S.xl + insets.bottom }, contentStyle]}
         refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={C.primary} colors={[C.primaryContainer]} progressBackgroundColor={C.surfaceHigh} /> : undefined}
       >
@@ -164,6 +165,7 @@ export function List({ data, renderItem, keyExtractor, loading, refreshing, onRe
       keyExtractor={keyExtractor || ((item, i) => String(item?.id ?? item?.pk ?? item?.key ?? i))}
       contentContainerStyle={[{ padding: S.md, gap, paddingBottom: S.xl + insets.bottom }, contentStyle]}
       keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
       ListHeaderComponent={header}
       ListEmptyComponent={loading ? <Loading /> : (empty || <Empty />)}
       ListFooterComponent={loadingMore ? <ActivityIndicator color={C.primary} style={{ margin: S.md }} /> : footer}
@@ -428,7 +430,8 @@ export function Sheet({ visible, onClose, title, children, footer, full }) {
             <Txt v="headlineMd" upper style={{ flex: 1 }} numberOfLines={2}>{title}</Txt>
             <IconBtn icon="close" onPress={onClose} label={tl('Close')} />
           </Row>
-          <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: S.md, paddingBottom: S.md }}>
+          <ScrollView keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets contentContainerStyle={{ paddingHorizontal: S.md, paddingBottom: S.md }}>
             {children}
           </ScrollView>
           {footer ? <View style={{ padding: S.md, borderTopWidth: 1, borderTopColor: C.surfaceHigh, gap: S.sm }}>{footer}</View> : null}
