@@ -43,7 +43,7 @@ export default function ClockCard({ style }) {
     } finally { setBusy(false); }
   };
 
-  if (!s) return err ? <Card style={style}><Txt color={C.error}>{err}</Txt></Card> : null;
+  if (!s) return null;   // not loaded (or the server can't say yet): stay out of the way
   return (
     <Card accent={s.on_shift ? 'good' : undefined} style={[{ gap: S.sm }, style]}>
       <Row style={{ justifyContent: 'space-between' }}>
