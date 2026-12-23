@@ -9,14 +9,14 @@ import { SideSwitch, Kpi, Change, ForecastCard, MethodNote, trendData, monthName
 
 export default function OwnerMembers() {
   const { side, data, error, refresh } = useOwner();
-  if (!data) return <Screen><SideSwitch side={side} />{error ? <ErrorBox message={error} /> : <Loading />}</Screen>;
+  if (!data) return <Screen><SideSwitch side={side} branches={data?.branches} />{error ? <ErrorBox message={error} /> : <Loading />}</Screen>;
   const { monthly, forecast: f, visits: v } = data;
   const last12 = monthly.slice(-12);
   const hour = (h) => `${String(h).padStart(2, '0')}:00`;
   const dur = v.duration_buckets || {};
   return (
     <Screen onRefresh={refresh} refreshing={false}>
-      <SideSwitch side={side} />
+      <SideSwitch side={side} branches={data?.branches} />
 
       <Section title={tl('New members per month')}>
         <Card style={{ gap: S.sm }}>

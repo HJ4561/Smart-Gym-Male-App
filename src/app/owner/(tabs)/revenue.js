@@ -16,11 +16,11 @@ function byType(months) {
 
 export default function OwnerRevenue() {
   const { side, data, error, refresh } = useOwner();
-  if (!data) return <Screen><SideSwitch side={side} />{error ? <ErrorBox message={error} /> : <Loading />}</Screen>;
+  if (!data) return <Screen><SideSwitch side={side} branches={data?.branches} />{error ? <ErrorBox message={error} /> : <Loading />}</Screen>;
   const { monthly, forecast: f, kpis: k } = data;
   return (
     <Screen onRefresh={refresh} refreshing={false}>
-      <SideSwitch side={side} />
+      <SideSwitch side={side} branches={data?.branches} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: S.sm, marginBottom: S.md }}>
         <Kpi label={tl('This month so far')} value={money(k.revenue_this_month)} icon="payments">
           <Change value={k.revenue_change_pct} label={tl('vs the same days last month')} />

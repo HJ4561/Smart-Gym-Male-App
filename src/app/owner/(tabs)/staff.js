@@ -7,10 +7,9 @@ import { formatDateTime } from '../../../utils/format';
 import { Screen, Section, Card, Txt, Row, Badge, Chips, Loading, ErrorBox, Empty, Avatar, C, S } from '../../../ui';
 import { ShareBars } from '../../../ui/charts';
 import { useOwner } from '../../../components/owner/useOwner';
-import { SideSwitch, Kpi, num } from '../../../components/owner/OwnerKit';
+import { SideSwitch, Kpi, branchById, num } from '../../../components/owner/OwnerKit';
 
 const ROLE = { admin: 'Admins', manager: 'Managers', trainer: 'Coaches', nutritionist: 'Nutritionists', receptionist: 'Front desk', shop_manager: 'Shop' };
-const SIDE = { male: 'Male gym', female: 'Female gym' };
 const since = (iso) => {
   const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
   return m < 60 ? tl('{0} min', { 0: m }) : tl('{0} h {1} min', { 0: Math.floor(m / 60), 1: m % 60 });
@@ -19,13 +18,13 @@ const since = (iso) => {
 export default function OwnerStaff() {
   const { side, data, error, refresh } = useOwner();
   const [sort, setSort] = useState('hours');
-  if (!data) return <Screen><SideSwitch side={side} />{error ? <ErrorBox message={error} /> : <Loading />}</Screen>;
+  if (!data) return <Screen><SideSwitch side={side} branches={data?.branches} />{error ? <ErrorBox message={error} /> : <Loading />}</Screen>;
   const st = data.staff;
   const people = [...st.people].sort((a, b) => (sort === 'hours' ? b.hours_month - a.hours_month
     : sort === 'late' ? b.late_days_month - a.late_days_month : a.name.localeCompare(b.name)));
   return (
     <Screen onRefresh={refresh} refreshing={false}>
-      <SideSwitch side={side} />
+      <SideSwitch side={side} branches={data?.branches} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: S.sm, marginBottom: S.md }}>
         <Kpi label={tl('Staff')} value={num(st.total)} icon="badge">
           <Txt color={C.onSurfaceVariant} style={{ fontSize: 11 }}>{tl('{0} active', { 0: num(st.active) })}</Txt>
@@ -44,7 +43,7 @@ export default function OwnerStaff() {
           <Card style={{ gap: 10 }}>
             {st.on_shift_now.map((p) => (
               <Row key={p.id} style={{ justifyContent: 'space-between' }}>
-                <View style={{ flex: 1 }}><Txt v="titleMd">{p.name}</Txt><Txt color={C.onSurfaceVariant} style={{ fontSize: 12 }}>{tl(p.role_label)}{side === 'all' ? ` · ${tl(SIDE[p.side])}` : ''}</Txt></View>
+                <View style={{ flex: 1 }}><Txt v="titleMd">{p.name}</Txt><Txt color={C.onSurfaceVariant} style={{ fontSize: 12 }}>{tl(p.role_label)}{side === 'all' ? ` · ${branchById(data.branches, p.side)}` : ''}</Txt></View>
                 <Badge tone="good" label={tl('In for {0}', { 0: since(p.since) })} />
               </Row>
             ))}
@@ -68,7 +67,7 @@ export default function OwnerStaff() {
                     <Avatar name={p.name} size={34} />
                     <View style={{ flex: 1 }}>
                       <Txt v="titleMd" numberOfLines={1}>{p.name}</Txt>
-                      <Txt color={C.onSurfaceVariant} style={{ fontSize: 12 }}>{tl(p.role_label)}{side === 'all' ? ` · ${tl(SIDE[p.side])}` : ''}{p.shift ? ` · ${tl('Shift {0}', { 0: p.shift })}` : ''}</Txt>
+                      <Txt color={C.onSurfaceVariant} style={{ fontSize: 12 }}>{tl(p.role_label)}{side === 'all' ? ` · ${branchById(data.branches, p.side)}` : ''}{p.shift ? ` · ${tl('Shift {0}', { 0: p.shift })}` : ''}</Txt>
                     </View>
                   </Row>
                   {p.on_shift ? <Badge tone="good" label={tl('On shift')} /> : p.status !== 'active' ? <Badge status={p.status} label={tl(p.status.replace('_', ' '))} /> : null}

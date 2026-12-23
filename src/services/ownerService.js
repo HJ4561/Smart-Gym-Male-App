@@ -2,7 +2,7 @@
 import api from './api';
 
 export const ownerService = {
-  dashboard: async (side = 'all') => (await api.get('/owner/dashboard/', { params: { side } })).data,
+  dashboard: async (branch = 'all') => (await api.get('/owner/dashboard/', { params: { branch } })).data,
 };
 
 export const clockService = {

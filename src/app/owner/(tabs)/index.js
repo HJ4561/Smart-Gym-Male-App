@@ -1,13 +1,14 @@
 // Owner → Overview: this month at a glance, the next 12 months' forecast, and the two gyms side by side.
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { tl } from '../../../i18n';
 import { formatDateTime } from '../../../utils/format';
 import { Screen, Section, Card, Txt, Row, Loading, ErrorBox, Badge, C, S } from '../../../ui';
 import { useOwner } from '../../../components/owner/useOwner';
-import { SideSwitch, Kpi, Change, ForecastCard, MethodNote, money, num, mins, pct } from '../../../components/owner/OwnerKit';
+import { SideSwitch, Kpi, Change, ForecastCard, MethodNote, branchName, money, num, mins, pct } from '../../../components/owner/OwnerKit';
 
-function Compare({ by }) {
+function Compare({ by, branches }) {
   if (!by) return null;
+  const list = (branches || []).filter((b) => by[b.id]);
   const rows = [
     [tl('Active members'), (k) => num(k.active_members)],
     [tl('New this month'), (k) => num(k.new_this_month)],
@@ -19,21 +20,21 @@ function Compare({ by }) {
     [tl('Staff'), (k) => `${num(k.staff_total)} · ${tl('{0} on shift', { 0: k.on_shift_now })}`],
   ];
   return (
-    <Section title={tl('Male vs female gym')}>
-      <Card style={{ padding: 0 }}>
-        <Row style={{ paddingHorizontal: 12, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: C.surfaceHigh }}>
-          <View style={{ flex: 1.3 }} />
-          <Txt v="labelMd" style={{ flex: 1, textAlign: 'right' }}>{tl('Male gym')}</Txt>
-          <Txt v="labelMd" style={{ flex: 1, textAlign: 'right' }}>{tl('Female gym')}</Txt>
-        </Row>
-        {rows.map(([label, f], i) => (
-          <Row key={label} style={{ paddingHorizontal: 12, paddingVertical: 9, borderBottomWidth: i < rows.length - 1 ? 1 : 0, borderBottomColor: C.surfaceHigh }}>
-            <Txt color={C.onSurfaceVariant} style={{ flex: 1.3, fontSize: 12 }}>{label}</Txt>
-            <Txt style={{ flex: 1, textAlign: 'right', fontSize: 13 }}>{f(by.male)}</Txt>
-            <Txt style={{ flex: 1, textAlign: 'right', fontSize: 13 }}>{f(by.female)}</Txt>
+    <Section title={list.length > 2 ? tl('Branches side by side') : tl('Male vs female gym')}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+        <Card style={{ padding: 0, minWidth: '100%' }}>
+          <Row style={{ paddingHorizontal: 12, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: C.surfaceHigh }}>
+            <View style={{ width: 130 }} />
+            {list.map((b) => <Txt key={b.id} v="labelMd" style={{ width: 110, textAlign: 'right' }}>{branchName(b)}</Txt>)}
           </Row>
-        ))}
-      </Card>
+          {rows.map(([label, f], i) => (
+            <Row key={label} style={{ paddingHorizontal: 12, paddingVertical: 9, borderBottomWidth: i < rows.length - 1 ? 1 : 0, borderBottomColor: C.surfaceHigh }}>
+              <Txt color={C.onSurfaceVariant} style={{ width: 130, fontSize: 12 }}>{label}</Txt>
+              {list.map((b) => <Txt key={b.id} style={{ width: 110, textAlign: 'right', fontSize: 13 }}>{f(by[b.id])}</Txt>)}
+            </Row>
+          ))}
+        </Card>
+      </ScrollView>
     </Section>
   );
 }
@@ -44,7 +45,7 @@ export default function OwnerOverview() {
   const f = data?.forecast;
   return (
     <Screen onRefresh={refresh} refreshing={false}>
-      <SideSwitch side={side} />
+      <SideSwitch side={side} branches={data?.branches} />
       {error ? <ErrorBox message={error} /> : null}
       {!data ? <Loading /> : (
         <>
@@ -95,7 +96,7 @@ export default function OwnerOverview() {
             </Card>
           </Section>
 
-          {side === 'all' ? <Compare by={data.by_side} /> : null}
+          {side === 'all' ? <Compare by={data.by_branch} branches={data.branches} /> : null}
           <Txt color={C.outline} style={{ fontSize: 11, textAlign: 'center' }}>{tl('Updated {0} · pull down to refresh', { 0: formatDateTime(data.generated_at) })}</Txt>
         </>
       )}

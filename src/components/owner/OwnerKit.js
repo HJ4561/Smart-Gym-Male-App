@@ -21,10 +21,17 @@ export const num = (v) => (v == null ? '—' : Number(v).toLocaleString('en-US')
 export const mins = (v) => (v == null ? '—' : `${v} ${tl('min')}`);
 export const pct = (v) => (v == null ? '—' : `${v}%`);
 
-export function SideSwitch({ side }) {
+// Until the first load says which branches exist (the server's list grows as branches are added).
+export const DEFAULT_BRANCHES = [{ id: 'male', name: 'Male gym', name_ar: 'نادي الرجال' }, { id: 'female', name: 'Female gym', name_ar: 'نادي السيدات' }];
+export const branchName = (b) => (b ? (isAr ? b.name_ar || b.name : b.name) : '');
+export const branchById = (branches, id) => branchName((branches || DEFAULT_BRANCHES).find((b) => b.id === id)) || id;
+
+/** All branches together, or one at a time. */
+export function SideSwitch({ side, branches }) {
+  const list = branches || DEFAULT_BRANCHES;
   return (
     <Chips value={side} onChange={setOwnerSide} style={{ marginBottom: S.md }}
-      options={[{ value: 'all', label: tl('Both gyms') }, { value: 'male', label: tl('Male gym') }, { value: 'female', label: tl('Female gym') }]} />
+      options={[{ value: 'all', label: list.length > 2 ? tl('All branches') : tl('Both gyms') }, ...list.map((b) => ({ value: b.id, label: branchName(b) }))]} />
   );
 }
 
